@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dream Garage • Ryan Kappil</title>
+<style>
+@font-face{font-family:Pixel;src:url(pixel.woff2)}
+*{box-sizing:border-box}
+body{background:#100f20;color:ivory;margin:0;font:bold 14px monospace;--accent:#ffc685}
+canvas{position:fixed;inset:0;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,footer,aside{position:fixed;display:flex;align-items:center;gap:8px}
+header{top:3%;left:3%;right:3%;justify-content:space-between}
+h1,h2{font:32px/1 Pixel;margin:0;text-shadow:2px 3px #180c24}
+button,a{background:#191528ed;color:ivory;border:2px solid #72648c;border-radius:9px;padding:12px;font:inherit;text-decoration:none;cursor:pointer;box-shadow:0 3px #0e0b18}
+button:hover,a:hover,[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+footer{bottom:4%;width:100%;flex-direction:column;pointer-events:none}
+nav,article{pointer-events:auto}
+nav{display:flex;gap:8px}
+article{width:min(520px,94%);padding:14px 18px;border-left:4px solid var(--accent);background:#141026ed;border-radius:6px}
+article b{color:var(--accent)}
+p{font:16px/1.4 system-ui;margin:5px 0 0}
+aside{right:3%;top:42%;flex-direction:column}
+aside button{width:44px}
+small{text-shadow:1px 2px 3px black;font-size:13px}
+[hidden]{display:none}
+@media(max-width:650px){h1{font-size:22px}button,a{padding:10px 7px;font-size:11px}p{font-size:14px}small{font-size:10px}aside{top:12%;flex-direction:row}footer{bottom:2%}nav{gap:4px}}
+@media(max-height:520px){small{display:none}article{padding:5px 8px}p{font-size:12px}footer{bottom:2%}button,a{padding:6px}h1{font-size:20px}}
+@media(max-width:780px){nav:first-of-type{display:grid;grid-template-columns:1fr 1fr}nav:first-of-type button{padding:7px 4px;font-size:10px}}
+</style>
+<script defer src="three.min.js"></script>
+<script defer src="garage.js"></script>
+</head>
+<body>
+<canvas aria-label="Orbit the garage by dragging or using the arrow keys"></canvas>
+<header><a href="index.html">← Room</a><h1>Dream Garage</h1><button id="reset">All cars</button></header>
+<aside><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></aside>
+<footer>
+<small id="help">Select a car to explore • Drag to orbit</small>
+<article hidden aria-live="polite"><b></b><p></p></article>
+<nav><button id="audi">Audi RS 7</button><button id="cad">CT5-V Blackwing</button><button id="phantom">Rolls-Royce Phantom</button><button id="svj">Lamborghini Aventador SVJ</button></nav>
+<nav hidden id="angles"><button>Front</button><button>Driver</button><button>Rear</button><button>Passenger</button></nav>
+</footer>
+</body></html>
+
