@@ -44,7 +44,6 @@ const pages={
  Experience:()=>jobs.map(([title,date,body])=>`<h3>${title}</h3><small>${date}</small><p>${body}</p>`).join('<hr>'),
  Resume:()=>`<h3>Ryan Kappil</h3><p>Texas A&M University · B.S. Computer Engineering<br>Expected December 2027</p>${link('Ryan-Kappil.pdf','View résumé (PDF)')}<a download href="Ryan-Kappil.pdf">Download résumé ↓</a>`,
  Contact:()=>link('mailto:ryangkappil@gmail.com','ryangkappil@gmail.com')+link('https://www.linkedin.com/in/ryan-kappil/','LinkedIn')+link(github,'GitHub'),
- 'Dream garage':()=>`<h3>Audi RS7</h3><p>The one on my wall. I love how the roofline flows all the way back to the tail.</p><hr><h3>Cadillac CT5-V Blackwing</h3><p>My other pick for the garage. A supercharged V8 and a manual gearbox in a four-door sedan.</p>`,
  Music:()=>'<small>IN ROTATION · SEARCH ON SPOTIFY</small>'+['Drake','Brent Faiyaz','Travis Scott','Don Toliver','Future'].map(name=>link('https://open.spotify.com/search/'+encodeURIComponent(name),name)).join(''),
  TV:()=>`<div style="padding:40px 15px;text-align:center;background:#110e24;border:5px solid #53436b"><small>CH 0${channel+1} / 04</small><h3 style="font-size:32px">${shows[channel]}</h3></div><button id="next">Next channel ▷</button>`,
  Hiking:()=>`<h3>Out on the trail</h3><p>When I need a break from screens, I like hiking. The mountain view in this room is my dream backdrop for a day of coding.</p><button id="view">Hide controls for the view</button>`
@@ -52,6 +51,7 @@ const pages={
 const modal=$('dialog')
 let shots=0, goals=0
 function openPage(page){
+ if(page==='Dream garage'){modal.close();location.href='garage.html';return}
  shots=goals=0
  $('#heading').textContent=page
  $('article').innerHTML=pages[page]()
