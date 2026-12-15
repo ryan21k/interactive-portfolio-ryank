@@ -584,13 +584,38 @@ canvas.onpointerup=e=>{
  drag=null
 }
 window.onkeydown=e=>{
- if(e.key==='Escape'){if(selected<0)location.href='index.html';else choose(-1)}
+ if(e.key==='Escape'){if(selected<0)returnToRoom();else choose(-1)}
  if(e.key==='ArrowRight')angle+=.24
  if(e.key==='ArrowLeft')angle-=.24
  if(e.key==='ArrowUp')pitch=Math.min(.73,pitch+.08)
  if(e.key==='ArrowDown')pitch=Math.max(.04,pitch-.08)
  draw()
 }
+let leaving=false
+async function returnToRoom(){
+ if(leaving)return
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  location.href='index.html'
+  return
+ }
+ leaving=true
+ document.body.classList.add('leaving')
+ await get('#arrival').animate([{opacity:0},{opacity:1}],{
+  duration:680,delay:220,easing:'ease-in-out',fill:'both'
+ }).finished
+ location.href='index.html#return'
+}
+get('header a').onclick=e=>{
+ if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ returnToRoom()
+}
+window.addEventListener('pageshow',e=>{
+ if(!e.persisted)return
+ leaving=false
+ document.body.classList.remove('leaving')
+ get('#arrival').getAnimations().forEach(a=>a.cancel())
+})
 resize();choose(-1)
 
 

@@ -65,3 +65,11 @@ h1{word-spacing:.13em;letter-spacing:-.035em}
 .shots{display:flex;gap:6px}
 .shots button{justify-content:center}
 @media(min-aspect-ratio:2/1){#scene{width:200dvh;margin:auto}#world{background:linear-gradient(#221538,#573257,#170e25)}}
+.entering #world{overflow:hidden}
+.entering #scene{transform-origin:0 0}
+.entering :is(header,footer,section,.dot){animation:depart .16s ease-out forwards}
+.entering main:after{content:"";position:absolute;inset:0;background:#fff1d1;animation:portal 1.2s ease-in forwards}
+@keyframes depart{to{opacity:0}}
+@keyframes portal{0%,69%{opacity:0}100%{opacity:1}}
+.returning main:after{animation-direction:reverse}
+.returning :is(header,footer,section,.dot){animation:depart .16s ease-out 1.04s reverse both}
