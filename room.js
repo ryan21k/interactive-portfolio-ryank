@@ -50,8 +50,60 @@ const pages={
 }
 const modal=$('dialog')
 let shots=0, goals=0
+let enteringGarage=false
+async function enterGarage(reverse=false){
+ if(enteringGarage)return
+ modal.close()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!reverse)location.href='garage.html'
+  return
+ }
+ enteringGarage=true
+ const scene=$('#scene'), room=$('#world')
+ // The menu can open the garage while the painting is offscreen on phones.
+ const posterX=scene.offsetWidth*.112
+ if(posterX<room.scrollLeft||posterX>room.scrollLeft+room.clientWidth)
+  room.scrollLeft=posterX-room.clientWidth/2
+ const rect=scene.getBoundingClientRect()
+ const scale=Math.max(innerWidth/(rect.width*.145),innerHeight/(rect.height*.253))
+ function frame(k,progress){
+  const x=(innerWidth/2-rect.left)*progress-posterX*(k-1+progress)
+  const y=(innerHeight/2-rect.top)*progress-rect.height*.35*(k-1+progress)
+  return `translate3d(${x}px,${y}px,0) scale(${k})`
+ }
+ document.body.classList.add('entering')
+ document.body.classList.toggle('returning',reverse)
+ $('main').inert=true
+ try{
+  await scene.animate([
+   {transform:frame(1,0),easing:'cubic-bezier(.45,0,.15,1)'},
+   {transform:frame(scale,1),offset:.75,easing:'ease-in'},
+   {transform:frame(scale*1.65,1)}
+  ],{duration:1200,fill:'forwards',direction:reverse?'reverse':'normal'}).finished
+ }finally{
+  if(reverse)resetRoom()
+  else{
+   history.replaceState({garage:true},'')
+   location.href='garage.html#arrival'
+  }
+ }
+}
+function resetRoom(){
+ if(!enteringGarage)return
+ $('#scene').getAnimations().forEach(a=>a.cancel())
+ document.body.classList.remove('entering','returning')
+ $('main').inert=false
+ enteringGarage=false
+}
+window.addEventListener('pageshow',e=>{
+ if(e.persisted)resetRoom()
+ if(location.hash==='#return'||history.state?.garage){
+  history.replaceState(null,'',location.href.split('#')[0])
+  enterGarage(true)
+ }
+})
 function openPage(page){
- if(page==='Dream garage'){modal.close();location.href='garage.html';return}
+ if(page==='Dream garage'){enterGarage();return}
  shots=goals=0
  $('#heading').textContent=page
  $('article').innerHTML=pages[page]()
