@@ -1,0 +1,67 @@
+@font-face{font-family:Pixel;src:url(pixel.woff2);font-weight:bold}
+*{box-sizing:border-box}
+body{margin:0;background:#130e25;color:#fff4d9;font: bold 15px 'Courier New',monospace}
+main,#world,header,footer,section{position:absolute;inset:0}
+main{overflow:hidden}
+#world{overflow:auto;scrollbar-width:none}
+#scene{height:100%;width:100%;position:relative;background:url(room.png) center/100% 100%}
+#scene:before{content:"";position:absolute;inset:0;background:linear-gradient(#11082970,transparent 32%,transparent 75%,#10092488)}
+header{bottom:auto;padding:clamp(14px,2.3vw,38px);display:flex;gap:12px;pointer-events:none}
+button,nav,dialog,section span,#hint{color:inherit;font:inherit;background:#19132bed;border:2px solid #100b21;box-shadow:inset 0 0 0 2px #645177,0 4px #100b21;border-radius:10px}
+button,a{cursor:pointer;pointer-events:auto}
+button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;min-width:46px}
+button:hover,button:focus-visible,a:hover{color:#ffcb81;background:#403055}
+button:active{translate:0 2px}
+header svg{width:20px;stroke:currentColor;fill:none;stroke-width:2.5}
+#menu{padding:0 17px;margin-right:auto}
+section{top:11%;bottom:auto;text-align:center;pointer-events:none}
+h1{font:bold min(8.4vw,14vh)/1 Pixel;margin:0 0 1.5vh;letter-spacing:-.055em;paint-order:stroke fill;-webkit-text-stroke:.075em #241333;text-shadow:0 .065em #9e5066,0 .1em #23122f,0 .125em #23122f}
+section span,#hint{display:inline-block;padding:8px 14px;box-shadow:none;border:0;border-radius:6px;font-size:clamp(12px,1.25vw,19px)}
+footer{top:auto;text-align:center;bottom:3.6%;pointer-events:none}
+#hint{font-size:13px;margin-bottom:13px;background:#150e26d9}
+nav{display:flex;width:max-content;margin:auto;padding:9px 10px;pointer-events:auto;border-radius:15px}
+nav button{display:grid;justify-items:center;gap:5px;width:clamp(90px,8vw,125px);font-size:14px;background:none;border:none;box-shadow:none;padding:6px 0}
+nav svg{width:34px;height:34px;filter:drop-shadow(0 3px #09071a);transition:transform .18s}
+nav button:hover svg{transform:translateY(-5px)}
+.dot{position:absolute;transform:translate(-50%,-50%);width:8%;height:10%;border:none;box-shadow:none}
+.dot,.dot:hover,.dot:focus-visible{background:none}
+.dot:before,.dot:after{position:absolute;content:"";border-radius:50%}
+.dot:before{width:12px;height:12px;background:#fff8cf;box-shadow:0 0 10px 4px #ffbb6c}
+.dot:after{width:25px;height:25px;border:2px solid #fff8de;animation:pulse 2.6s infinite}
+@keyframes pulse{50%{scale:1.18;opacity:.55}}
+.dot span{position:absolute;bottom:calc(50% + 25px);white-space:nowrap;padding:7px 11px;background:#1b112e;color:#fff2ce;border-radius:6px;opacity:0;pointer-events:none}
+.dot:is(:hover,:focus-visible) span{opacity:1}
+.dot:is(:hover,:focus-visible):after{scale:1.4}
+dialog{width:min(540px,92vw);padding:0;background:#201832;max-height:84dvh}
+dialog[open]{animation:enter .22s ease-out}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}}
+dialog::backdrop{background:#0e092394;backdrop-filter:blur(6px)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:#453156;padding:8px 14px;position:sticky;top:0}
+h2{font:bold 29px Pixel;margin:0}
+#close{font-size:25px;min-width:38px;min-height:36px}
+article{padding:22px;line-height:1.5}
+article button,a{display:flex;justify-content:space-between;width:100%;padding:11px 14px;margin-top:9px;border-radius:6px;color:#ffd490;text-decoration:none;background:#352647;box-shadow:none;border:none}
+p{font:16px/1.55 system-ui;color:#ede3f5;margin:8px 0 16px}
+h3{margin:0;font:bold 21px Pixel;color:#ffca86}
+small{color:#c3addb}
+hr{border:0;border-top:1px solid #544064;margin:20px 0}
+@media(max-aspect-ratio: 5/4){
+#scene{width:155dvh}
+section{top:16%}h1{font-size:12.8vw}
+#full{display:none}
+footer{bottom:5%}
+nav{width:min(96vw,550px);padding:8px 3px}
+nav button{width:20%;font-size:clamp(10px,2.7vw,14px);min-width:0}
+nav svg{width:28px;height:28px}
+}
+@media(max-height:600px){#hint{display:none}nav svg{width:23px;height:23px}nav{padding:4px}nav button{font-size:12px}header{padding:8px}section span{padding:4px}}
+@media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
+.view :is(header,footer,section,.dot){visibility:hidden}.view main:after{content:"Click to return";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#19132b;padding:6px}
+h1{word-spacing:.13em;letter-spacing:-.035em}
+.dot:is([data-page="Soccer"],[data-page="GMVision"]){width:4.5%;min-width:0}
+.goal{position:relative;height:130px;background:linear-gradient(#15102b 60%,#37675a 60%);border:3px solid ivory;border-bottom:none}
+.goal>*{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);font:28px system-ui}
+.goal span{transition:left .25s;font-size:46px}
+.shots{display:flex;gap:6px}
+.shots button{justify-content:center}
+@media(min-aspect-ratio:2/1){#scene{width:200dvh;margin:auto}#world{background:linear-gradient(#221538,#573257,#170e25)}}
