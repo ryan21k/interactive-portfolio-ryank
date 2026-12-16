@@ -1,0 +1,12 @@
+#sports{position:fixed;inset:0;overflow:hidden;background:linear-gradient(110deg,#843818,#181327 49%,#125b4c)}
+#sports canvas{display:block;width:100%;height:100%}
+.tunnelBar{position:absolute;top:3%;left:3%;right:3%;display:flex;align-items:center;justify-content:space-between}
+.tunnelBar h2{text-shadow:0 3px #1c0f28}
+.tunnelBar button{width:100px}
+#skipTunnel{position:absolute;bottom:6%;left:50%;transform:translateX(-50%)}
+#sports [hidden]{display:none}
+#fork button{position:absolute;top:var(--top,40%);left:var(--left,26%);transform:translate(-50%,-50%);width:min(36vw,35vh);font:bold min(4.5vw,4.6vh) Pixel;white-space:nowrap;border:2px solid currentColor;box-shadow:0 0 22px #ff873568,inset 0 0 16px #ff873529;background:#190e16;color:#ffb058;border-radius:5px;padding:1.2vh 0;animation:ignite .36s ease-out}
+#fork #soccer{left:calc(100% - var(--left,26%));box-shadow:0 0 22px #53ffc168,inset 0 0 16px #53ffc129;color:#64ffcc;background:#071d24}
+#fork button:is(:hover,:focus-visible){scale:1.055;transform-origin:0 0;filter:brightness(1.4)}
+@keyframes ignite{from{opacity:0;filter:brightness(3)}}
+@media(max-width:520px){.tunnelBar button{font-size:12px;width:80px}.tunnelBar h2{font-size:24px}#fork button{width:41vw}}
