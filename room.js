@@ -44,31 +44,30 @@ const pages={
  Experience:()=>jobs.map(([title,date,body])=>`<h3>${title}</h3><small>${date}</small><p>${body}</p>`).join('<hr>'),
  Resume:()=>`<h3>Ryan Kappil</h3><p>Texas A&M University · B.S. Computer Engineering<br>Expected December 2027</p>${link('Ryan-Kappil.pdf','View résumé (PDF)')}<a download href="Ryan-Kappil.pdf">Download résumé ↓</a>`,
  Contact:()=>link('mailto:ryangkappil@gmail.com','ryangkappil@gmail.com')+link('https://www.linkedin.com/in/ryan-kappil/','LinkedIn')+link(github,'GitHub'),
- Music:()=>'<small>IN ROTATION · SEARCH ON SPOTIFY</small>'+['Drake','Brent Faiyaz','Travis Scott','Don Toliver','Future'].map(name=>link('https://open.spotify.com/search/'+encodeURIComponent(name),name)).join(''),
  TV:()=>`<div style="padding:40px 15px;text-align:center;background:#110e24;border:5px solid #53436b"><small>CH 0${channel+1} / 04</small><h3 style="font-size:32px">${shows[channel]}</h3></div><button id="next">Next channel ▷</button>`,
  Hiking:()=>`<h3>Out on the trail</h3><p>When I need a break from screens, I like hiking. The mountain view in this room is my dream backdrop for a day of coding.</p><button id="view">Hide controls for the view</button>`
 }
 const modal=$('dialog')
 let shots=0, goals=0
-let enteringGarage=false
-async function enterGarage(reverse=false){
- if(enteringGarage)return
+let portalBusy=false
+async function zoomPortal(reverse=false,music=false){
+ if(portalBusy)return
  modal.close()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  if(!reverse)location.href='garage.html'
+  if(!reverse&&!music)location.href='garage.html'
   return
  }
- enteringGarage=true
+ portalBusy=true
  const scene=$('#scene'), room=$('#world')
  // The menu can open the garage while the painting is offscreen on phones.
- const posterX=scene.offsetWidth*.112
+ const posterX=scene.offsetWidth*(music?.737:.112)
  if(posterX<room.scrollLeft||posterX>room.scrollLeft+room.clientWidth)
   room.scrollLeft=posterX-room.clientWidth/2
  const rect=scene.getBoundingClientRect()
- const scale=Math.max(innerWidth/(rect.width*.145),innerHeight/(rect.height*.253))
+ const scale=Math.max(innerWidth/(rect.width*(music?.062:.145)),innerHeight/(rect.height*(music?.13:.253)))
  function frame(k,progress){
   const x=(innerWidth/2-rect.left)*progress-posterX*(k-1+progress)
-  const y=(innerHeight/2-rect.top)*progress-rect.height*.35*(k-1+progress)
+  const y=(innerHeight/2-rect.top)*progress-rect.height*(music?.65:.35)*(k-1+progress)
   return `translate3d(${x}px,${y}px,0) scale(${k})`
  }
  document.body.classList.add('entering')
@@ -81,7 +80,7 @@ async function enterGarage(reverse=false){
    {transform:frame(scale*1.65,1)}
   ],{duration:1200,fill:'forwards',direction:reverse?'reverse':'normal'}).finished
  }finally{
-  if(reverse)resetRoom()
+  if(reverse||music)resetRoom()
   else{
    history.replaceState({garage:true},'')
    location.href='garage.html#arrival'
@@ -89,21 +88,22 @@ async function enterGarage(reverse=false){
  }
 }
 function resetRoom(){
- if(!enteringGarage)return
+ if(!portalBusy)return
  $('#scene').getAnimations().forEach(a=>a.cancel())
  document.body.classList.remove('entering','returning')
  $('main').inert=false
- enteringGarage=false
+ portalBusy=false
 }
 window.addEventListener('pageshow',e=>{
  if(e.persisted)resetRoom()
  if(location.hash==='#return'||history.state?.garage){
   history.replaceState(null,'',location.href.split('#')[0])
-  enterGarage(true)
+  zoomPortal(true)
  }
 })
 function openPage(page){
- if(page==='Dream garage'){enterGarage();return}
+ if(page==='Music'){openMusic();return}
+ if(page==='Dream garage'){zoomPortal();return}
  shots=goals=0
  $('#heading').textContent=page
  $('article').innerHTML=pages[page]()
@@ -151,4 +151,3 @@ $('#sound').onclick=()=>{
  $('#sound').setAttribute('aria-pressed',String(!!timer))
  $('#waves').setAttribute('d',timer?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6')
 }
-
