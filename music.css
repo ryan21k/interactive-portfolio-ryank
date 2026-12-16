@@ -1,0 +1,69 @@
+#bedroom{position:fixed;inset:0;background:#180d2a;overflow:hidden}
+#studio{position:absolute;inset:0;background:url(bedroom.png) center/100% 100%;transition:transform .65s cubic-bezier(.2,.8,.25,1)}
+#musicBar,#wallNav,#deck{display:flex;align-items:center;gap:8px}
+#musicBar{position:absolute;top:2.5%;left:2%;right:2%;justify-content:space-between;pointer-events:none}
+#musicBar button{padding:0 15px}
+#bedroom [aria-pressed=true]{color:#ffd18c;background:#552747;box-shadow:inset 0 0 0 2px #ffab65}
+.wall{position:absolute;text-align:center;color:#ffeed6;text-shadow:1px 2px 3px #140b24}
+.wall h2{color:#ffcf99;font-size:min(2.2vw,4vh);text-shadow:0 0 14px #ff7384,2px 2px #4c1d49;margin-bottom:1.2vh}
+#records{left:24%;width:52%;top:14%}
+#covers{display:grid;grid-template-columns:repeat(5,1fr);gap:1vw;font:700 min(1.25vw,2.3vh) Pixel}
+#covers a,#genres a{display:flex;align-items:center;justify-content:center;width:100%;margin:0 0 1vh;padding:0}
+#covers a{height:min(8.8vw,15.5vh);width:min(8.8vw,15.5vh);margin-inline:auto;background:linear-gradient(145deg,#933e62,#2e1542);border:3px solid #100a1c;box-shadow:0 4px 7px #090517;border-radius:2px;transition:transform .2s;overflow:hidden;font-size:min(1.2vw,2vh)}
+#covers img{width:100%;height:100%;object-fit:cover}
+#covers a:hover,#covers a:focus-visible{transform:scale(1.16) rotate(-3deg);z-index:2;position:relative}
+#genres,#songs{width:16%;top:16%;transform:perspective(45vw) rotateY(23deg)}
+#genres{left:2%}
+#songs{right:2%;transform:perspective(45vw) rotateY(-23deg)}
+#genres a,#songs button{font:700 min(1.12vw,2.2vh) monospace;background:#180e25de;border:1px solid #9f5b88;box-shadow:0 4px 7px #0a051b;border-radius:4px;min-height:0;height:5.7vh;color:#ffe1bc}
+#genres a{font:700 min(1.5vw,2.6vh) Pixel;color:#ffcba6}
+#genres a:nth-child(odd){color:#c4baff}
+#songs button{margin:0 0 .6vh;width:100%;text-align:left;justify-content:flex-start;padding:0 .6vw;gap:.7vw}
+#songs span{display:block;font-size:.8em;color:#dbc3ff}
+#songs small{color:#fe9583;font-size:.85em}
+#genres a:hover,#songs button:hover{background:#6c355c}
+#bedroom[data-wall=genres] #studio{transform:translate(40%,17%) scale(2.05);transform-origin:10% 33%}
+#bedroom[data-wall=songs] #studio{transform:translate(-40%,17%) scale(2.05);transform-origin:90% 33%}
+#bedroom[data-wall=records] #studio{transform:translateY(13%) scale(1.43);transform-origin:50% 33%}
+#bedroom:not([data-wall=""]) .wall[inert]{opacity:.12}
+#bedroom:not([data-wall=""]) .wall{transform:none}
+#deck{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);padding:13px 17px 19px;width:min(550px,95vw);background:#180f28f5;border:2px solid #805383;border-radius:16px;box-shadow:0 6px 20px #130822}
+#trackInfo{flex:1;min-width:0;font-size:14px}
+#trackInfo span,#trackInfo a{display:block;background:none;padding:0;margin:4px 0 0;font-size:12px;color:#d9b7ed}
+#trackInfo a{color:#ffbf82;width:max-content}
+.vinyl{width:54px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#130d21 4%,#ff9472 5% 24%,transparent 25%),repeating-radial-gradient(circle,#0003 0 1px,transparent 1px 3px),conic-gradient(#090710,#73536b,#090710,#090710,#73536b,#090710);animation:spin 4s linear infinite paused}
+.playing .vinyl{animation-play-state:running}
+@keyframes spin{to{rotate:360deg}}
+#deck button{border:none;box-shadow:none;border-radius:50%;font-size:12px}
+#deck #toggleSong{background:#ffb581;color:#231331;font-size:19px}
+#progress{position:absolute;bottom:2px;left:5%;width:90%;height:4px;accent-color:#ffad75}
+@media(max-aspect-ratio:5/4){
+ #studio{width:160vw;left:-30vw}
+ #bedroom[data-wall=records] #studio{transform:scale(1.13);translate:0 5vh}
+ #bedroom[data-wall=genres] #studio{transform:scale(2.05) translateY(6vh)}
+ #bedroom[data-wall=songs] #studio{transform:scale(2.05) translateY(6vh)}
+ #bedroom[data-wall=genres] #studio{translate:64vw 0}
+ #bedroom[data-wall=songs] #studio{translate:-64vw 0}
+ #records{top:11%}
+ #covers{grid-template-columns:repeat(6,1fr);gap:2vw;font-size:min(3vw,2vh)}
+ #covers>div{grid-column:span 2}
+ #covers>div:nth-child(4){grid-column:2/span 2}
+ #covers a{width:min(21vw,10vh);height:min(21vw,10vh);font-size:2.5vw}
+ #records h2{font-size:5vw}
+ #genres a,#songs button{font-size:2.35vw}
+ .wall h2{font-size:3vw}
+ #musicBar button{min-width:0;padding:0 8px;font-size:12px}
+ #wallNav{gap:3px}
+ #deck{padding:9px 8px 18px;gap:2px}
+ #trackInfo{font-size:12px}
+ #trackInfo span,#trackInfo a{font-size:10px}
+ .vinyl{display:none}
+ #deck button{min-width:36px;min-height:38px}
+}
+@media(max-height:550px){
+ #deck{bottom:1%;padding:4px 8px 12px}
+ #musicBar button{min-height:32px}
+ #bedroom[data-wall=genres] #studio,#bedroom[data-wall=songs] #studio{scale:.84}
+}
+@media(prefers-reduced-motion:reduce){#studio,#covers a{transition:none}}
+
