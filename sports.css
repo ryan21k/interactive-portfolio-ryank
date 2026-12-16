@@ -10,3 +10,12 @@
 #fork button:is(:hover,:focus-visible){scale:1.055;transform-origin:0 0;filter:brightness(1.4)}
 @keyframes ignite{from{opacity:0;filter:brightness(3)}}
 @media(max-width:520px){.tunnelBar button{font-size:12px;width:80px}.tunnelBar h2{font-size:24px}#fork button{width:41vw}}
+#worldCup{position:absolute;inset:0;pointer-events:none}
+#worldCup button{padding:8px 15px}
+#returnFork,#skipWalk{position:absolute;top:3%;left:3%}
+#skipWalk{right:3%;left:auto}
+#pitchMenu{position:absolute;bottom:0;width:100%;padding:12vh 8px 6vh;text-align:center;background:linear-gradient(transparent,#060e22ef);animation:enter .45s ease-out}
+#pitchMenu h2{font-size:clamp(28px,5vw,72px);text-shadow:0 4px #08102a;margin-bottom:2vh}
+#pitchMenu button{display:inline-flex;margin:4px}
+#pitchMenu #startPens{background:#ffdb76;color:#0a1735;box-shadow:0 3px #120f26}
+@media(max-width:540px){#worldCup button{font-size:12px;padding:6px 9px}}
