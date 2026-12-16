@@ -13,6 +13,9 @@
 <script defer src="music.js"></script>
 <script defer src="three.min.js"></script>
 <script defer src="sports.js"></script>
+<script defer src="soccer.js"></script>
+<script defer src="penalties.js"></script>
+<link rel="stylesheet" href="penalties.css">
 <script defer src="hoopers.js"></script>
 <script defer src="basketball.js"></script>
 <script defer src="office.js"></script>
@@ -39,6 +42,23 @@
   <button id="soccer">Soccer ↗</button>
  </div>
  <button id="skipTunnel">Skip →</button>
+ <div id="worldCup" hidden>
+  <button id="returnFork">← Tunnel</button>
+  <button id="skipWalk">Skip walkout →</button>
+  <div id="pitchMenu" hidden>
+   <h2>World Cup Arena</h2>
+   <button id="repeatWalk">Replay walkout</button>
+   <button id="startPens">Penalty shootout →</button>
+  </div>
+  <div id="pens" hidden>
+   <button id="penBack">← Arena</button>
+   <button id="penSkip">Skip →</button>
+   <div id="keeperMenu" hidden><h2>Choose your keeper</h2><div></div></div>
+   <div id="penBoard" hidden><b></b><span></span></div>
+   <div id="aims" hidden></div>
+   <div id="penBottom" hidden><b role="status"></b><div><button id="retryPens">Play again</button><button id="swapKeeper">Change keeper</button></div></div>
+  </div>
+ </div>
  <div id="court" hidden>
   <div class="courtBar"><button id="toFork">← Back</button><strong>HOUSTON ROCKETS</strong><button id="changePlayer">Roster</button></div>
   <button id="boxOffice">Box office · GMVision ↗</button>

@@ -75,7 +75,10 @@ function buildTunnel(){
  for(let i=0;i<9;i++)panel(scene,0,.25+.54*i,.32,.4,.06,.03,steel)
  const movingLight=new T.PointLight(0xffe6fa,39,11)
  scene.add(movingLight)
- return (progress,branch=0)=>{
+ let effects
+ return (progress,branch=0,right=false)=>{
+  if(right&&!effects)effects=walkoutEffects(T,scene,panel)
+  if(effects)effects(right?branch:0)
   if(renderer.domElement.width!==Math.floor(innerWidth*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(innerHeight*renderer.getPixelRatio()))renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight
   const end= Math.max(5.45,9.1/camera.aspect)
@@ -86,9 +89,15 @@ function buildTunnel(){
    const z=end-(end+23)*branch
    camera.position.set(z>0?-2.7*(1-z/end):-2.7+.44*z,2.12,z)
    camera.rotation.y=Math.atan(.44)*Math.min(1,branch*6)
+   if(right){
+    camera.position.x*=-1
+    camera.rotation.y*=-1
+    camera.position.y-=.46*Math.min(1,branch*5)
+   }
    camera.fov+=(62-camera.fov)*Math.min(1,branch*5)
   }
   camera.updateProjectionMatrix()
+  movingLight.position.x=right?camera.position.x:0
   movingLight.position.set(0,4.25,camera.position.z-2)
   renderer.render(scene,camera)
   if(branch)return renderer
@@ -153,9 +162,13 @@ function leaveSports(page){
  if(page)openPage(page)
 }
 $('#basketball').onclick=()=>enterCourt()
-$('#soccer').onclick=()=>leaveSports('Soccer')
+$('#soccer').onclick=()=>enterPitch()
 $('#exitSports').onclick=()=>leaveSports()
 $('#skipTunnel').onclick=arrive
 $('#soundSports').onclick=()=>setTunnelSound(muted)
 window.addEventListener('resize',()=>{if(!sports.hidden&&atFork)tunnel?.(1)})
-document.addEventListener('keydown',e=>{if(!sports.hidden&&!sports.inert&&!modal.open&&e.key==='Escape')courtActive?backToFork():leaveSports()})
+document.addEventListener('keydown',e=>{
+ if(sports.hidden||sports.inert||modal.open||e.key!=='Escape')return
+ if(!$('#worldCup').hidden)return exitPitch()
+ courtActive?backToFork():leaveSports()
+})
