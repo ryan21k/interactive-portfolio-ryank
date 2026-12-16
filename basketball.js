@@ -342,7 +342,7 @@ $('#rematch').onclick=startMatch
 $('#newMatch').onclick=showRoster
 $('#boxOffice').onclick=()=>{
  cancelCharge()
- openPage('GMVision')
+ visitOffice()
 }
 $('#sports canvas').addEventListener('click',event=>{
  if(!court.hidden&&!rival&&arena.hitsBooth(event))$('#boxOffice').click()
@@ -512,7 +512,7 @@ function cancelCharge(){
 shoot.onpointercancel=cancelCharge
 window.addEventListener('blur',cancelCharge)
 document.addEventListener('keydown',e=>{
- if(rival&&!modal.open&&!finished&&e.code==='Space'&&(e.target===shoot||e.target===document.body||e.target.closest('#spots'))){e.preventDefault();if(!e.repeat)charge()}
+ if(rival&&!sports.inert&&!modal.open&&!finished&&e.code==='Space'&&(e.target===shoot||e.target===document.body||e.target.closest('#spots'))){e.preventDefault();if(!e.repeat)charge()}
 })
 document.addEventListener('keyup',e=>{if(e.code==='Space')release()})
 $('#changePlayer').onclick=showRoster

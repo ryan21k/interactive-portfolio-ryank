@@ -158,4 +158,4 @@ $('#exitSports').onclick=()=>leaveSports()
 $('#skipTunnel').onclick=arrive
 $('#soundSports').onclick=()=>setTunnelSound(muted)
 window.addEventListener('resize',()=>{if(!sports.hidden&&atFork)tunnel?.(1)})
-document.addEventListener('keydown',e=>{if(!sports.hidden&&!modal.open&&e.key==='Escape')courtActive?backToFork():leaveSports()})
+document.addEventListener('keydown',e=>{if(!sports.hidden&&!sports.inert&&!modal.open&&e.key==='Escape')courtActive?backToFork():leaveSports()})

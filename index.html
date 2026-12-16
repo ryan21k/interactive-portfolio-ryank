@@ -15,6 +15,8 @@
 <script defer src="sports.js"></script>
 <script defer src="hoopers.js"></script>
 <script defer src="basketball.js"></script>
+<script defer src="office.js"></script>
+<link rel="stylesheet" href="office.css">
 <link rel="stylesheet" href="basketball.css">
 <link rel="stylesheet" href="sports.css">
 </head>
@@ -62,6 +64,22 @@
   </div>
  </div>
  <audio id="tunnelMusic" loop preload="none" aria-label="Didn't Cha Know by Erykah Badu — Apple Music preview" src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/09/d9/ac09d9cb-7234-ad06-7657-41adc3fe1732/mzaf_2376722871755655843.plus.aac.p.m4a"></audio>
+</div>
+<div id="office" hidden role="region" aria-label="Houston front office">
+ <div id="deskView"><div id="desk">
+  <button id="contracts" class="monitor" data-page="Contracts"><strong>Contract offers</strong><span id="offers"></span><em>Review offers ↗</em></button>
+  <button id="gm" class="monitor" data-page="GMVision">
+   <span>HOUSTON • FRONT OFFICE</span><b>GMVision</b>
+   <em>Open project →</em>
+  </button>
+  <button id="analytics" class="monitor"><strong>Projected wins</strong><span id="projection"></span>
+   <svg viewBox="0 0 240 64" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="#57e8c0" stroke-width="3"/></svg>
+   <em>Run simulation ↻</em>
+  </button>
+  <button id="paperwork" data-page="Contracts">Contracts ↗</button>
+ </div></div>
+ <button id="leaveOffice">← Court</button><span id="demoTag">Simulated data</span>
+ <div id="deskNav"><button data-screen="contracts">Contracts</button><button data-screen="gm">GMVision</button><button data-screen="analytics">Analytics</button></div>
 </div>
 <div id="bedroom" hidden role="region" aria-label="Music bedroom">
  <div id="studio">
