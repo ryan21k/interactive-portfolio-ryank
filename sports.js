@@ -75,15 +75,23 @@ function buildTunnel(){
  for(let i=0;i<9;i++)panel(scene,0,.25+.54*i,.32,.4,.06,.03,steel)
  const movingLight=new T.PointLight(0xffe6fa,39,11)
  scene.add(movingLight)
- return progress=>{
+ return (progress,branch=0)=>{
   if(renderer.domElement.width!==Math.floor(innerWidth*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(innerHeight*renderer.getPixelRatio()))renderer.setSize(innerWidth,innerHeight,false)
   camera.aspect=innerWidth/innerHeight
   const end= Math.max(5.45,9.1/camera.aspect)
   camera.fov=2*Math.atan(5.55/(end*camera.aspect))*180/Math.PI
   camera.position.set(0,2.12+.055*Math.sin(progress*Math.PI*14)*(1-progress),end+27*(1-progress))
+  camera.rotation.set(0,0,0)
+  if(branch){
+   const z=end-(end+23)*branch
+   camera.position.set(z>0?-2.7*(1-z/end):-2.7+.44*z,2.12,z)
+   camera.rotation.y=Math.atan(.44)*Math.min(1,branch*6)
+   camera.fov+=(62-camera.fov)*Math.min(1,branch*5)
+  }
   camera.updateProjectionMatrix()
   movingLight.position.set(0,4.25,camera.position.z-2)
   renderer.render(scene,camera)
+  if(branch)return renderer
   const label=new T.Vector3(-2.7,4.1,.25).project(camera)
   sports.style.setProperty('--left',(1+label.x)*50+'%')
   sports.style.setProperty('--top',Math.max(19,(1-label.y)*50)+'%')
@@ -134,6 +142,7 @@ function enterSports(){
  tripFrame=requestAnimationFrame(travel)
 }
 function leaveSports(page){
+ stopCourt()
  cancelAnimationFrame(tripFrame)
  tunnelMusic.pause()
  tunnelMusic.currentTime=0
@@ -143,10 +152,10 @@ function leaveSports(page){
  $('.dot[data-page="Sports"]').focus({preventScroll:true})
  if(page)openPage(page)
 }
-$('#basketball').onclick=()=>leaveSports('GMVision')
+$('#basketball').onclick=()=>enterCourt()
 $('#soccer').onclick=()=>leaveSports('Soccer')
 $('#exitSports').onclick=()=>leaveSports()
 $('#skipTunnel').onclick=arrive
 $('#soundSports').onclick=()=>setTunnelSound(muted)
 window.addEventListener('resize',()=>{if(!sports.hidden&&atFork)tunnel?.(1)})
-document.addEventListener('keydown',e=>{if(!sports.hidden&&e.key==='Escape')leaveSports()})
+document.addEventListener('keydown',e=>{if(!sports.hidden&&e.key==='Escape')courtActive?backToFork():leaveSports()})
