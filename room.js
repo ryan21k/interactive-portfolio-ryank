@@ -10,7 +10,7 @@ for(const [page,[color,base,detail]] of Object.entries(icons)){
   $('nav').innerHTML += `<button data-page="${page}"><svg aria-hidden="true" viewBox="0 0 16 16" shape-rendering="crispEdges"><path fill="${color}" d="${base}"/><path fill="${page==='Projects'?'#ffe89a':'#654268'}" d="${detail}"/></svg>${page}</button>`
 }
 const spots = [
- [48.5,58,'Projects'],[11,34,'Dream garage'],[14,54,'GMVision'],[18.7,54,'Soccer'],[26.5,72,'About'],
+ [48.5,58,'Projects'],[11,34,'Dream garage'],[16.3,54,'Sports'],[26.5,72,'About'],
  [73.5,66,'Music'],[90,53,'TV'],[93,86,'IronSight'],[38,34,'Hiking'],[92,30,'Experience']
 ]
 for(const [x,y,page] of spots){
@@ -34,7 +34,7 @@ const jobs=[
 const shows=['Friends','The Office','Abbott Elementary','Ted Lasso']
 let channel=0
 const pages={
- Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Hiking','Soccer','GMVision','IronSight'].map(p=>go(p)).join(''),
+ Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Hiking','Sports','IronSight'].map(p=>go(p)).join(''),
  Soccer:()=>`<h3>Penalty shootout</h3><p>Pick a corner or shoot down the middle. How many can you score in five shots?</p><div class="goal"><span>🧤</span><i>⚽</i></div><div class="shots">${['Left','Center','Right'].map((d,i)=>'<button data-shot="'+i+'">'+d+'</button>').join('')}</div><p id="score" aria-live="polite">0 goals · 0 of 5 shots</p>`,
  About:()=>`<h3>Hey, I’m Ryan.</h3><p>I’m studying computer engineering at Texas A&M in College Station, with minors in mathematics and AI in business. I expect to graduate in December 2027.</p><p>I like building software around the things I do after class. Basketball got me thinking about how teams value trades. Weightlifting gave me a computer vision problem to solve.</p><small>Python · C++ · SQL · JavaScript · React · FastAPI</small>${go('Projects')}${go('Contact')}`,
  GMVision:()=>`<h3>Would you make the trade?</h3><p>My NBA simulator weighs player performance, age and contracts across 5,173 player-seasons. It checks salary cap constraints and estimates how a trade changes a roster.</p><p>I trained a 150-tree random forest on 360 team-seasons. Its predictions were off by 6.83 wins on average.</p><small>Python · pandas · scikit-learn · NBA API</small>${link(github+'/nba-offseason-simulator','View on GitHub')}${go('Projects','All projects')}`,
@@ -101,6 +101,7 @@ window.addEventListener('pageshow',e=>{
  }
 })
 function openPage(page,fromMonitor=false){
+ if(page==='Sports'){enterSports();return}
  stopTerminal()
  modal.classList.toggle('workspace',page==='Projects')
  if(page==='Projects'){showProjects(fromMonitor);return}

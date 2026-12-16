@@ -58,7 +58,7 @@ nav svg{width:28px;height:28px}
 @media(prefers-reduced-motion:reduce){*,:after{animation:none!important;transition:none!important}}
 .view :is(header,footer,section,.dot){visibility:hidden}.view main:after{content:"Click to return";position:absolute;bottom:10px;left:50%;transform:translateX(-50%);background:#19132b;padding:6px}
 h1{word-spacing:.13em;letter-spacing:-.035em}
-.dot:is([data-page="Soccer"],[data-page="GMVision"]){width:4.5%;min-width:0}
+.dot[data-page="Sports"]{width:9%;min-width:44px}
 .goal{position:relative;height:130px;background:linear-gradient(#15102b 60%,#37675a 60%);border:3px solid ivory;border-bottom:none}
 .goal>*{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);font:28px system-ui}
 .goal span{transition:left .25s;font-size:46px}
