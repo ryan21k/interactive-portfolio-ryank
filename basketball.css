@@ -24,3 +24,29 @@
 #court button:disabled{opacity:.65}
 @media(max-width:680px){#court{font-size:12px}.courtBar strong{letter-spacing:0}.courtBar button{padding:5px!important}#roster{right:50%;transform:translate(50%,-50%)}#scoreboard{gap:7px}}
 @media(max-height:550px){#shotPanel{padding:6px;bottom:1%}#court #spots button,#court #shoot{min-height:24px;padding:3px}#meter{height:9px;margin:6px 0}.courtBar{padding:5px}#scoreboard{position:absolute;left:7px;top:50px;display:grid;padding:5px;gap:3px;font-size:11px}}
+#court [hidden]{display:none}
+#scoreboard{width:min(510px,96%);padding:7px;gap:6px}
+#scoreboard div{flex:1;text-align:center;border-radius:7px;padding:6px;font-size:clamp(10px,1.45vw,13px)}
+#scoreboard b{display:block;margin-bottom:4px;color:white}
+#scoreboard .current{background:#a61232}
+#turn{width:fit-content;margin:6px auto;padding:5px 12px;background:#110e19ef;border-radius:8px}
+#court #reselect{width:100%;margin-top:6px}
+#court .statRow:disabled{opacity:.38;cursor:default}
+@media(max-height:550px){#scoreboard{width:150px}#turn{font-size:11px}}
+#court #boxOffice{position:absolute;left:2%;bottom:4%;color:#ffd18b;border-color:#ecb064;z-index:2}
+#court #boxOffice.attached{left:clamp(110px,var(--x),48%);top:var(--y);bottom:auto;transform:translate(-50%,-50%)}
+#finalScore{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);width:min(420px,94%);padding:25px 12px;text-align:center;background:#160f23f5;border:2px solid #f8be65;border-radius:14px;pointer-events:auto}
+#finalScore small{color:#ffd08a;letter-spacing:3px}
+#finalScore h2{margin:15px 0;color:#fff3cc}
+#court #finalScore button{display:inline-flex;margin:4px;background:#a61232}
+.confetti{position:absolute;top:-15px;width:8px;height:14px;pointer-events:none}
+@media(max-width:850px){
+ #court #boxOffice{top:1.6vh;bottom:auto;left:50%;transform:translateX(-50%);font-size:11px;padding:5px!important}
+ .courtBar strong{visibility:hidden}
+ #roster{max-height:76dvh;top:55%}
+}
+@media(max-height:550px){#court #boxOffice{font-size:10px;padding:4px}}
+#finalScore{top:auto;bottom:2%;transform:translateX(-50%);padding:10px}
+#finalScore h2{margin:3px 0;font-size:23px}
+#finalScore p{font-size:14px;margin:0 0 3px}
+@media(max-height:600px) and (min-width:851px){#finalScore{left:auto;right:1%;transform:none;width:230px}}
