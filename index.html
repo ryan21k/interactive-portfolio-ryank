@@ -13,6 +13,7 @@
 <script defer src="music.js"></script>
 <script defer src="three.min.js"></script>
 <script defer src="sports.js"></script>
+<script defer src="hoopers.js"></script>
 <script defer src="basketball.js"></script>
 <link rel="stylesheet" href="basketball.css">
 <link rel="stylesheet" href="sports.css">
@@ -37,14 +38,21 @@
  </div>
  <button id="skipTunnel">Skip →</button>
  <div id="court" hidden>
-  <div class="courtBar"><button id="toFork">← Tunnel</button><strong>HOUSTON ROCKETS</strong><button id="changePlayer">Roster</button></div>
+  <div class="courtBar"><button id="toFork">← Back</button><strong>HOUSTON ROCKETS</strong><button id="changePlayer">Roster</button></div>
+  <button id="boxOffice">Box office · GMVision ↗</button>
   <div id="roster">
    <small>HOUSTON • ALL-TIME</small><h2>Choose your shooter</h2>
    <div class="statRow"><span>PLAYER</span><span>OVR</span><span>3PT</span></div>
    <div id="players"></div>
+   <button id="reselect" hidden>← Change shooter</button>
   </div>
   <div id="practice" hidden>
-   <div id="scoreboard"><b></b><span></span></div>
+   <div id="scoreboard"><div id="homeScore"></div><div id="awayScore"></div></div>
+   <div id="turn" role="status"></div>
+   <div id="finalScore" hidden role="status">
+    <small>★ FINAL SCORE ★</small><h2></h2><p></p>
+    <button id="rematch">Rematch</button><button id="newMatch">New lineup</button>
+   </div>
    <div id="shotPanel">
     <div id="shotFeedback" role="status"></div>
     <div id="meter"><i></i><b></b></div>
