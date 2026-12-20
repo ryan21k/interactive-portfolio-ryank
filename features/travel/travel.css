@@ -54,3 +54,43 @@
  #globeTools{bottom:3%}
  #planet{bottom:19%}
 }
+#globeTools #visit{
+ position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);
+ background:#ffe1a4;color:#21142f;box-shadow:0 4px #713d51;
+ font:bold 15px monospace;padding:0 18px;white-space:nowrap
+}
+#visit[hidden],#reading[hidden]{display:none}
+#globeTools #visit:hover{background:white}
+#trip{
+ margin:0;padding:0;border:0;border-radius:0;width:100%;height:100%;max-width:none;max-height:none;
+ background:#100d22;overflow-x:hidden;box-shadow:none
+}
+#trip::backdrop{background:transparent}
+#trip[open]{display:grid;grid-template-columns:55% 45%;align-items:center;animation:none}
+#backEarth{position:fixed;left:16px;top:16px;z-index:2;padding:0 15px}
+#landscape{align-self:stretch;position:relative;background:#1a1634;overflow:hidden}
+#landscape svg{position:absolute;width:100%;height:100%;inset:0}
+#guide{position:relative;padding:clamp(22px,4vw,80px);background:#100d22}
+#tripStatus{display:block;text-transform:uppercase;letter-spacing:2px;color:#78efdb;font:700 13px monospace}
+#tripTitle{font:bold clamp(46px,5.4vw,92px)/1 Pixel;color:#fff1da;margin:12px 0 26px;text-shadow:0 5px #91435d}
+#chapters{display:flex;gap:6px;margin-bottom:28px}
+#chapters button{font-size:clamp(12px,1.1vw,16px);padding:0 clamp(8px,1vw,18px)}
+#chapters [aria-pressed=true]{background:#ffce8c;color:#25142d;box-shadow:0 3px #994753}
+#topic{color:#ffce8c;margin:0;font:bold clamp(24px,2vw,38px)/1.25 Pixel}
+#story{font:clamp(16px,1.35vw,21px)/1.6 system-ui;color:#f5edf7;max-width:46ch}
+#reading{display:inline-block;background:none;border:none;color:#9aeed9;padding:6px 0;box-shadow:none;font:14px system-ui;text-decoration:underline}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+ #trip[open]{grid-template-columns:100%;grid-template-rows:41dvh auto;align-items:start}
+ #guide{padding:22px 6vw}
+ #tripTitle{font-size:42px;margin:10px 0 16px}
+ #chapters{margin-bottom:18px}
+ #chapters button{flex:1;padding:0 4px}
+ #backEarth{min-height:38px;left:10px;top:10px}
+ #globeTools #visit{min-height:36px;font-size:13px}
+}
+@media(min-aspect-ratio:12/5) and (min-width:851px){
+ #trip[open]{grid-template-columns:133dvh 1fr}
+}
+@media(max-width:850px),(max-aspect-ratio:1/1){
+ #trip[open]{grid-template-rows:max(41dvh,70vw) auto}
+}

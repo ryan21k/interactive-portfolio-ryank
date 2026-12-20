@@ -14,6 +14,8 @@
 <script defer src="features/music/music.js"></script>
 <script defer src="vendor/three/three.min.js"></script>
 <link rel="stylesheet" href="features/travel/travel.css">
+<script defer src="features/travel/guides.js"></script>
+<script defer src="features/travel/postcard.js"></script>
 <script defer src="features/travel/travel.js"></script>
 <script defer src="features/sports/sports.js"></script>
 <script defer src="features/sports/soccer/soccer.js"></script>
@@ -179,6 +181,7 @@
    <div id="pins"></div>
   </div>
   <div id="globeTools">
+   <button id="visit" hidden></button>
    <button id="zoomOut" aria-label="Zoom out">−</button>
    <button id="north">Reset view</button>
    <button id="zoomIn" aria-label="Zoom in">+</button>
@@ -190,5 +193,18 @@
   <h2 id="travelTitle">My world</h2>
   <div id="destinations"></div>
  </div>
+ <dialog id="trip" aria-labelledby="tripTitle">
+  <button id="backEarth" autofocus>← Globe</button>
+  <div id="landscape"></div>
+  <div id="guide">
+   <small id="tripStatus"></small>
+   <h2 id="tripTitle"></h2>
+   <div id="chapters" role="group" aria-label="Explore destination">
+    <button>Culture</button><button>Landmark</button><button>Food</button>
+   </div>
+   <div aria-live="polite"><h3 id="topic"></h3><p id="story"></p></div>
+   <a id="reading" target="_blank" rel="noopener">Read more about the tradition ↗</a>
+  </div>
+ </dialog>
 </dialog>
 </body></html>

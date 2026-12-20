@@ -1,5 +1,42 @@
 const openTravel=(()=>{
  const dialog=$('#travel'),planet=$('#planet'),stars=$('#stars')
+ const trip=$('#trip'),visit=$('#visit')
+ const chapters=[...$('#chapters').children]
+ function chapter(index){
+  const guide=travelGuides[selected.name]
+  chapters.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
+  $('#topic').textContent=guide[index*2]
+  $('#story').textContent=guide[index*2+1]
+  $('#reading').hidden=index!==0
+ }
+ chapters.forEach((button,i)=>button.onclick=()=>chapter(i))
+ visit.onclick=()=>{
+  if(!selected||trip.open)return
+  cancelAnimationFrame(frame)
+  globe.quaternion.copy(selected.rotation)
+  draw()
+  const name=selected.name,guide=travelGuides[name]
+  $('#tripTitle').textContent=name
+  $('#tripStatus').textContent=selected.title+(name==='Dubai'?' · United Arab Emirates':'')
+  $('#landscape').innerHTML=postcard(name)
+  $('#reading').href='https://en.wikipedia.org/wiki/'+guide[6]
+  chapter(0)
+  trip.showModal()
+  trip.scrollTop=0
+  if(reduced.matches)return
+  const rect=planet.getBoundingClientRect()
+  const origin=(rect.left+rect.width/2)+'px '+(rect.top+rect.height/2)+'px'
+  planet.animate([{transform:'scale(1)'},{transform:'scale(6)'}],{duration:740,easing:'ease-in'})
+  trip.animate([{clipPath:'circle(0% at '+origin+')'},{clipPath:'circle(150% at '+origin+')'}],
+   {duration:640,delay:290,easing:'ease-in-out',fill:'backwards'})
+  $('#landscape').animate([{transform:'scale(1.6)'},{transform:'none'}],{duration:1050,easing:'ease-out'})
+  $('#guide').animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:380,delay:720,fill:'backwards'})
+ }
+ $('#backEarth').onclick=()=>trip.close()
+ trip.onclose=()=>{
+  for(const el of [planet,trip,$('#landscape'),$('#guide')])el.getAnimations().forEach(a=>a.cancel())
+  visit.focus({preventScroll:true})
+ }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const lists=[
   ['visited','Visited',[
@@ -109,6 +146,8 @@ const openTravel=(()=>{
  }
  function highlight(place){
   selected=place
+  visit.hidden=!place
+  visit.textContent=place?'Explore '+place.name+' →':''
   for(const p of places){
    for(const el of [p.entry,p.pin])el.setAttribute('aria-pressed',String(p===place))
   }
