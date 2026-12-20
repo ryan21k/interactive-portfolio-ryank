@@ -1,0 +1,52 @@
+#coffee{
+ --diameter:clamp(680px,96dvh,860px);
+ width:100%;max-width:none;height:100%;max-height:none;
+ margin:0;padding:0;border:0;border-radius:0;box-shadow:none;
+ background:transparent;overflow-x:hidden;color:#fff3db
+}
+#coffee[open]{display:grid;grid-template-columns:100%;place-items:center;animation:none}
+#coffee::backdrop{background:transparent;backdrop-filter:none}
+.desktopWood{
+ position:fixed;inset:-12%;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 28% 24%,#ffc56c66,transparent 44%),
+ radial-gradient(ellipse,#39193600 25%,#180c2bd9 76%),
+ repeating-linear-gradient(1deg,#41142a22 0 2px,transparent 3px 9px,#fac38322 10px 11px,transparent 12px 23px),
+ repeating-linear-gradient(0deg,#481c32 0 4px,#bc6041 5px,#884032 10px,#a75339 112px,#672941 114px)
+}
+.keys{
+ position:absolute;top:4%;right:4%;width:38vw;height:25vh;
+ transform:rotate(14deg);border:12px solid #21132e;border-radius:15px;
+ background:repeating-linear-gradient(90deg,transparent 0 42px,#180f26 42px 49px),
+ repeating-linear-gradient(#805074 0 3px,#392744 4px 37px,#150f24 38px 46px);
+ box-shadow:0 8px #110e1f,0 14px 0 #38172c88
+}
+.cup{
+ position:relative;width:var(--diameter);aspect-ratio:1;padding:calc(var(--diameter)*.038);
+ border-radius:50%;background:linear-gradient(145deg,#fff8de,#ffd3ad 48%,#955369);
+ box-shadow:inset 4px 5px 1px #fffce9,inset -6px -7px 1px #a25a64,0 15px #723646,0 24px 0 9px #482339,18px 36px 40px #1d091bb0;
+ margin:12px 0
+}
+.cup:before{
+ content:'';position:absolute;right:97%;top:36%;width:15%;height:21%;
+ border:calc(var(--diameter)*.035) solid #ffdfba;border-right:0;border-radius:50% 0 0 50%;
+ box-shadow:0 10px #a5625a,inset 0 9px #a5625a,0 22px 20px #301226aa
+}
+.brew{
+ height:100%;border-radius:50%;display:grid;place-items:center;
+ background:radial-gradient(circle,#241425 26%,#381d25 57%,#632e29 65%,#c57847 69%,#542431 71%);
+ box-shadow:inset 6px 11px 12px #371124cc,0 0 0 4px #9b5c4a
+}
+.bio{width:min(70%,88vw);text-align:center}
+.bio img{display:block;margin:auto;width:clamp(90px,14dvh,134px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 56%;border:3px solid #ffc889}
+#coffeeTitle{font:bold clamp(34px,5dvh,50px)/1 Pixel;color:#ffcc90;margin:10px 0}
+.bio p{font:clamp(15px,1.95dvh,18px)/1.4 system-ui;color:#fff1de;margin:10px 0}
+#coffeeContact{margin:14px auto 0;background:#ffc38a;color:#301725;box-shadow:0 4px #7e4038;padding:0 20px}
+#coffeeContact:hover{background:#ffe5ae}
+#coffeeBack{position:fixed;top:14px;left:14px;padding:0 14px}
+@media(max-width:520px){
+ #coffee{--diameter:clamp(660px,92dvh,760px)}
+ .bio p{font-size:15px}
+ .bio img{width:94px}
+ #coffeeTitle{font-size:34px}
+}

@@ -36,7 +36,6 @@ let channel=0
 const pages={
  Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Hiking','Sports','Gym'].map(p=>go(p)).join(''),
  Soccer:()=>`<h3>Penalty shootout</h3><p>Pick a corner or shoot down the middle. How many can you score in five shots?</p><div class="goal"><span>🧤</span><i>⚽</i></div><div class="shots">${['Left','Center','Right'].map((d,i)=>'<button data-shot="'+i+'">'+d+'</button>').join('')}</div><p id="score" aria-live="polite">0 goals · 0 of 5 shots</p>`,
- About:()=>`<h3>Hey, I’m Ryan.</h3><p>I’m studying computer engineering at Texas A&M in College Station, with minors in mathematics and AI in business. I expect to graduate in December 2027.</p><p>I like building software around the things I do after class. Basketball got me thinking about how teams value trades. Weightlifting gave me a computer vision problem to solve.</p><small>Python · C++ · SQL · JavaScript · React · FastAPI</small>${go('Projects')}${go('Contact')}`,
  GMVision:()=>`<h3>Would you make the trade?</h3><p>My NBA simulator weighs player performance, age and contracts across 5,173 player-seasons. It checks salary cap constraints and estimates how a trade changes a roster.</p><p>I trained a 150-tree random forest on 360 team-seasons. Its predictions were off by 6.83 wins on average.</p><small>Python · pandas · scikit-learn · NBA API</small>${link(github+'/nba-offseason-simulator','View on GitHub')}${go('Projects','All projects')}`,
  IronSight:()=>`<h3>Squat analysis · In progress</h3><p>I wanted to see what happens during each rep. IronSight tracks body landmarks in a lifting video, smooths out jitter and calculates joint angles to identify the phases of a squat.</p><p>It produces an annotated video and a JSON file for further analysis.</p><small>Python · OpenCV · MediaPipe</small>${link(github+'/iron-sight','View on GitHub')}${go('Projects','All projects')}`,
  Kumon:()=>`<h3>From barcode to attendance report</h3><p>I replaced a paid subscription with a check-in system for 310+ students and 12 employees. Barcode scans record attendance and staff hours, with live alerts and two years of reporting history.</p><small>Next.js · Supabase · Vercel</small>${link('https://kumon-cico.vercel.app/','Open site')}${go('Projects','All projects')}`,
@@ -103,9 +102,52 @@ window.addEventListener('pageshow',e=>{
   zoomPortal(true,false,gym)
  }
 })
+const coffee=$('#coffee')
+let coffeeBusy=false
+async function overhead(leaving=false,contact=false){
+ if(coffeeBusy)return
+ coffeeBusy=true
+ if(!leaving){
+  modal.close()
+  const world=$('#world'),dot=$('.dot[data-page="About"]')
+  if(dot.getBoundingClientRect().left<0 || dot.getBoundingClientRect().right>innerWidth)
+   world.scrollLeft=dot.offsetLeft-innerWidth/2
+  coffee.showModal()
+  coffee.scrollTop=0
+ }
+ const dot=$('.dot[data-page="About"]').getBoundingClientRect()
+ const cup=coffee.querySelector('.cup')
+ const x=dot.left+dot.width/2-innerWidth/2,y=dot.top+dot.height/2-cup.getBoundingClientRect().top-cup.offsetHeight/2
+ const size=$('#scene').offsetHeight*.06/cup.offsetWidth
+ const options={duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:leaving?750:1150,
+  direction:leaving?'reverse':'normal',easing:'cubic-bezier(.42,0,.23,1)'}
+ const animations=[
+  $('main').animate([
+   {transform:'none',opacity:1},
+   {transform:`perspective(1200px) translate(${-x*.42}px,${-y*.52}px) rotateX(35deg)`,opacity:0,offset:.64},
+   {opacity:0}],options),
+  cup.animate([
+   {transform:`translate(${x}px,${y}px) scale(${size}) rotateX(79deg)`,opacity:0},
+   {transform:`translate(${x*.62}px,${y*.95}px) scale(.3) rotateX(56deg)`,opacity:1,offset:.34},
+   {transform:'none',offset:.85},{transform:'none'}],options),
+  coffee.querySelector('.desktopWood').animate([
+   {opacity:0,transform:'perspective(900px) rotateX(52deg) translateY(22%)'},
+   {opacity:1,transform:'none',offset:.82},{opacity:1}],options),
+  coffee.querySelector('.bio').animate([{opacity:0},{opacity:0,offset:.68},{opacity:1}],options),
+  $('#coffeeBack').animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],options)
+ ]
+ await Promise.all(animations.map(a=>a.finished))
+ if(leaving)coffee.close()
+ coffeeBusy=false
+ if(contact)openPage('Contact')
+}
+$('#coffeeBack').onclick=()=>overhead(true)
+$('#coffeeContact').onclick=()=>overhead(true,true)
+coffee.oncancel=e=>{e.preventDefault();overhead(true)}
 function openPage(page,fromMonitor=false){
  if(page==='Sports'){enterSports();return}
  stopTerminal()
+ if(page==='About'){overhead();return}
  modal.classList.toggle('workspace',page==='Projects')
  if(page==='Projects'){showProjects(fromMonitor);return}
  if(page==='Music'){openMusic();return}
