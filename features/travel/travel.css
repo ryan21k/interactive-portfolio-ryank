@@ -1,0 +1,56 @@
+#travel{
+ --mint:#68ffda;--gold:#ffbd6e;
+ margin:0;padding:0;width:100%;height:100%;max-height:none;max-width:none;
+ border:none;border-radius:0;overflow:hidden;box-shadow:none;
+ background:radial-gradient(ellipse at 25% 48%,#193764 0%,transparent 52%),radial-gradient(ellipse at 85% 95%,#44224a,transparent 52%),#080818
+}
+#travel[open]{display:grid;grid-template-columns:1fr clamp(330px,30vw,440px);animation:none}
+#stars,#planet canvas,#pins{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#travelExit{position:absolute;left:18px;top:18px;padding:0 16px;z-index:3}
+#orbit{position:relative;min-width:0;overflow:hidden}
+#planet{position:absolute;inset:7% 0 15%;cursor:grab;touch-action:none;user-select:none;overflow:hidden}
+#planet:active{cursor:grabbing}
+#planet{mask-image:linear-gradient(transparent,#000 6%,#000 94%,transparent)}
+#globeTools button:disabled{opacity:.55;cursor:default}
+#planet:before{content:"";position:absolute;top:50%;left:50%;width:var(--size);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#152a50;box-shadow:0 0 8px 1px #81d9ff,0 0 36px #539dfab0,0 0 100px #5098ff44}
+#globeTools,#travelHint{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+#globeTools{bottom:7%;display:flex;gap:8px}
+#globeTools button{font-size:22px}
+#globeTools #north{font-size:13px;padding:0 14px}
+#travelHint{bottom:3%;font-size:12px;color:#d3d2ef}
+#passport{position:relative;margin:auto 7% auto 0;padding:clamp(16px,2vw,30px);background:#13112ae8;border:1px solid #565075;border-radius:22px;max-height:92dvh;overflow:auto;scrollbar-width:thin;scrollbar-color:#686080 transparent}
+#passport small{color:#afa6d3;letter-spacing:2px;font-size:11px}
+#travelTitle{font: bold clamp(38px,4vw,64px)/1 Pixel;margin:6px 0 18px;text-shadow:0 4px #814566}
+#travel .visited{--tone:var(--mint)}
+#travel .future{--tone:var(--gold)}
+#destinations h3{margin:13px 0 6px;font:bold 15px monospace;color:var(--tone);border-bottom:1px solid #484063;padding-bottom:8px}
+#destinations h3:before{content:'●';margin-right:8px}
+#destinations b{float:right}
+#destinations .places{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+#destinations button{font:500 14px system-ui;min-width:0;min-height:32px;justify-content:flex-start;padding:4px 6px;border:0;box-shadow:none;background:transparent;text-align:left;border-radius:6px}
+#destinations button:is(:hover,:focus-visible,[aria-pressed=true]){background:#393454;color:var(--tone)}
+#pins button{position:absolute;left:0;top:0;padding:0;width:22px;height:22px;min-height:0;min-width:0;border:0;background:transparent;box-shadow:none;pointer-events:auto}
+#pins button[hidden]{display:none}
+#pins button:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--tone);border:2px solid #15132e;box-shadow:0 0 0 1px white,0 0 10px var(--tone)}
+#pins button:is(:hover,:focus-visible,[aria-pressed=true]){z-index:2}
+#pins button:is(:hover,:focus-visible,[aria-pressed=true]):before{outline:2px solid var(--tone);outline-offset:4px}
+#pins button:is(:hover,:focus-visible,[aria-pressed=true]):after{content:attr(aria-label);position:absolute;bottom:29px;background:#120f26ef;border:1px solid var(--tone);color:var(--tone);padding:7px 11px;border-radius:7px;font-size:13px;white-space:nowrap;pointer-events:none}
+#pins button:hover{z-index:3}
+@media(max-width:780px),(max-aspect-ratio:1/1){
+ #travel[open]{grid-template-columns:100%;grid-template-rows:60% 40%}
+ #passport{margin:0 3% 8px;max-height:none;border-radius:16px;padding:15px}
+ #travelTitle{font-size:32px;margin:5px 0}
+ #planet{inset:7% 0 18%}
+ #globeTools{bottom:8%}
+ #globeTools button{min-height:36px}
+ #travelHint{bottom:2%;font-size:11px}
+ #travelExit{top:8px;left:8px;min-height:36px;font-size:12px}
+ #destinations button{min-height:40px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ #travel[open]{grid-template-columns:1fr 290px;grid-template-rows:100%}
+ #passport{margin:8px}
+ #travelHint{display:none}
+ #globeTools{bottom:3%}
+ #planet{bottom:19%}
+}

@@ -11,6 +11,10 @@ need an internet connection.
 - `features/room/` handles navigation, the main scene, and the coffee mug.
 - `features/projects/`, `features/music/`, `features/gym/`, and
   `features/garage/` hold each scene’s scripts, styles, and data.
+- `features/travel/` contains the globe and destination list. The Blue Marble
+  [Earth texture](https://github.com/vasturiano/three-globe/blob/master/example/img/earth-blue-marble.jpg)
+  is stored as a JPEG data URL in `assets/images/earth.js` so WebGL can use
+  it when opening the site directly from disk. It loads only on entering Travel.
 - `features/sports/` contains the tunnel and shared sports styles.
   Its `basketball/` and `soccer/` folders contain the games and side rooms.
 - `assets/` holds images, fonts, and the résumé PDF.

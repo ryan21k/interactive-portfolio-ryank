@@ -13,6 +13,8 @@
 <script defer src="features/music/catalog.js"></script>
 <script defer src="features/music/music.js"></script>
 <script defer src="vendor/three/three.min.js"></script>
+<link rel="stylesheet" href="features/travel/travel.css">
+<script defer src="features/travel/travel.js"></script>
 <script defer src="features/sports/sports.js"></script>
 <script defer src="features/sports/soccer/soccer.js"></script>
 <script defer src="features/sports/soccer/penalties.js"></script>
@@ -34,7 +36,7 @@
 <button id="sound" aria-label="Toggle room music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Z"/><path id="waves" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button id="full" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
 </header>
-<section><h1>Ryan Kappil</h1><span>Computer Engineering @ Texas A&amp;M</span></section>
+<section><h1>Ryan Kappil</h1><span>Welcome to my room! Have fun while you explore!</span></section>
 <footer><div id="hint">Click the glowing dots to explore</div><nav></nav></footer>
 </main>
 <div id="sports" hidden role="region" aria-label="Sports tunnel">
@@ -167,5 +169,26 @@
   </div>
  </div>
  <button id="coffeeBack" autofocus>← Room</button>
+</dialog>
+<dialog id="travel" aria-labelledby="travelTitle">
+ <canvas id="stars" aria-hidden="true"></canvas>
+ <button id="travelExit" autofocus>← Room</button>
+ <div id="orbit">
+  <div id="planet" tabindex="0" role="group" aria-label="Earth. Drag or use the arrow keys to rotate.">
+   <canvas></canvas>
+   <div id="pins"></div>
+  </div>
+  <div id="globeTools">
+   <button id="zoomOut" aria-label="Zoom out">−</button>
+   <button id="north">Reset view</button>
+   <button id="zoomIn" aria-label="Zoom in">+</button>
+  </div>
+  <span id="travelHint">Drag to rotate · Select a pin</span>
+ </div>
+ <div id="passport">
+  <small>RYAN’S TRAVEL LOG</small>
+  <h2 id="travelTitle">My world</h2>
+  <div id="destinations"></div>
+ </div>
 </dialog>
 </body></html>

@@ -11,7 +11,7 @@ for(const [page,[color,base,detail]] of Object.entries(icons)){
 }
 const spots = [
  [48.5,58,'Projects'],[11,34,'Dream garage'],[16.3,54,'Sports'],[26.5,72,'About'],
- [73.5,66,'Music'],[90,53,'TV'],[93,86,'Gym'],[38,34,'Hiking'],[92,30,'Experience']
+ [73.5,66,'Music'],[90,53,'TV'],[93,86,'Gym'],[38,34,'Travel'],[92,30,'Experience']
 ]
 for(const [x,y,page] of spots){
   $('#scene').innerHTML+=`<button class="dot" style="left:${x}%;top:${y}%" data-page="${page}"><span>${page}</span></button>`
@@ -34,7 +34,7 @@ const jobs=[
 const shows=['Friends','The Office','Abbott Elementary','Ted Lasso']
 let channel=0
 const pages={
- Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Hiking','Sports','Gym'].map(p=>go(p)).join(''),
+ Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Travel','Sports','Gym'].map(p=>go(p)).join(''),
  Soccer:()=>`<h3>Penalty shootout</h3><p>Pick a corner or shoot down the middle. How many can you score in five shots?</p><div class="goal"><span>🧤</span><i>⚽</i></div><div class="shots">${['Left','Center','Right'].map((d,i)=>'<button data-shot="'+i+'">'+d+'</button>').join('')}</div><p id="score" aria-live="polite">0 goals · 0 of 5 shots</p>`,
  GMVision:()=>`<h3>Would you make the trade?</h3><p>My NBA simulator weighs player performance, age and contracts across 5,173 player-seasons. It checks salary cap constraints and estimates how a trade changes a roster.</p><p>I trained a 150-tree random forest on 360 team-seasons. Its predictions were off by 6.83 wins on average.</p><small>Python · pandas · scikit-learn · NBA API</small>${link(github+'/nba-offseason-simulator','View on GitHub')}${go('Projects','All projects')}`,
  IronSight:()=>`<h3>Squat analysis · In progress</h3><p>I wanted to see what happens during each rep. IronSight tracks body landmarks in a lifting video, smooths out jitter and calculates joint angles to identify the phases of a squat.</p><p>It produces an annotated video and a JSON file for further analysis.</p><small>Python · OpenCV · MediaPipe</small>${link(github+'/iron-sight','View on GitHub')}${go('Projects','All projects')}`,
@@ -43,7 +43,6 @@ const pages={
  Resume:()=>`<h3>Ryan Kappil</h3><p>Texas A&M University · B.S. Computer Engineering<br>Expected December 2027</p>${link('assets/documents/Ryan-Kappil.pdf','View résumé (PDF)')}<a download href="assets/documents/Ryan-Kappil.pdf">Download résumé ↓</a>`,
  Contact:()=>link('mailto:ryangkappil@gmail.com','ryangkappil@gmail.com')+link('https://www.linkedin.com/in/ryan-kappil/','LinkedIn')+link(github,'GitHub'),
  TV:()=>`<div style="padding:40px 15px;text-align:center;background:#110e24;border:5px solid #53436b"><small>CH 0${channel+1} / 04</small><h3 style="font-size:32px">${shows[channel]}</h3></div><button id="next">Next channel ▷</button>`,
- Hiking:()=>`<h3>Out on the trail</h3><p>When I need a break from screens, I like hiking. The mountain view in this room is my dream backdrop for a day of coding.</p><button id="view">Hide controls for the view</button>`
 }
 const modal=$('dialog')
 let shots=0, goals=0
@@ -150,6 +149,7 @@ $('#coffeeBack').onclick=()=>overhead(true)
 $('#coffeeContact').onclick=()=>overhead(true,true)
 coffee.oncancel=e=>{e.preventDefault();overhead(true)}
 function openPage(page,fromMonitor=false){
+ if(page==='Travel'){modal.close();openTravel();return}
  if(page==='Sports'){enterSports();return}
  stopTerminal()
  if(page==='About'){overhead();return}
