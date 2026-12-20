@@ -162,13 +162,15 @@ sideCamera.position.set(0,1,5)
 sideCamera.lookAt(0,1,0)
 const keys=new Set(),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 let yaw,pitch,drag,analyzing=false,playing=!reduced.matches,elapsed=0,last=performance.now()
-let clip=squatData.clips[0]
+let clip=squatData.clips[0],previousPose
 const range=$('input'),select=$('select')
 function resetView(){
+ previousPose=null
  camera.position.set(2.7,1.59,4.36)
  yaw=.555;pitch=-.105
 }
 function resize(){
+ previousPose=null
  renderer.setSize(innerWidth,innerHeight,false)
  camera.aspect=innerWidth/innerHeight
  camera.updateProjectionMatrix()
@@ -300,10 +302,19 @@ $('#home').onclick=e=>{
 window.addEventListener('pageshow',()=>document.body.classList.remove('leaving'))
 function render(now){
  const dt=T.MathUtils.clamp((now-last)/1000,0,.08);last=now
+ const moving=!analyzing&&(keys.size||camera.rotation.y!==yaw||camera.rotation.x!==pitch)
  if(!analyzing){walk(dt);updateWeights()}
  if(playing)elapsed=(elapsed+dt*squatData.fps)%clip.frames.length
  const index=Math.floor(elapsed)
- const [phase,points,angles]=clip.frames[index]
+ // Several display frames can share one sampled pose, especially while paused.
+ const sample=clip.frames[index]
+ if(previousPose===sample && overlay.visible===analyzing){
+  if(moving)renderer.render(scene,camera)
+  requestAnimationFrame(render)
+  return
+ }
+ previousPose=sample
+ const [phase,points,angles]=sample
  pose(points)
  overlay.visible=analyzing
  if(analyzing){

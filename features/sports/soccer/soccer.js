@@ -94,17 +94,17 @@ function worldStadium(T,renderer){
   const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,...style}))
   mesh.position.set(x,y,z);scene.add(mesh);return mesh
  }
- const grass=graphic(1536,2048,c=>{
-  c.scale(1536/84,2048/120)
+ const grass=graphic(1152,1536,c=>{
+  c.scale(1152/84,1536/120)
   c.translate(42,60)
   c.fillStyle='#186346';c.fillRect(-42,-60,84,120)
   for(let i=0;i<18;i++){
    c.fillStyle=i%2?'#35995a':'#2a884d'
    c.fillRect(-34,-52.5+105*i/18,68,5.85)
   }
-  for(let i=0;i<80000;i++){
-   c.fillStyle=i%2?'#021d1426':'#c9ffb21c'
-   c.fillRect(Math.random()*84-42,Math.random()*120-60,.065,.14)
+  for(const color of ['#021d1426','#c9ffb21c']){
+   c.fillStyle=color
+   for(let i=0;i<12000;i++)c.fillRect(Math.random()*84-42,Math.random()*120-60,.11,.21)
   }
   c.strokeStyle='#fff';c.lineWidth=.17
   c.strokeRect(-34,-52.5,68,105)
@@ -182,7 +182,7 @@ function worldStadium(T,renderer){
   cam.lookAt(0,1,-8)
   renderer.render(scene,cam)
  }
- overview.pitch={scene,cam,renderer,graphic}
+ overview.pitch={scene,cam,renderer,graphic,grass}
  return overview
 }
 

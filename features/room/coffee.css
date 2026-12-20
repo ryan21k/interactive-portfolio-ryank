@@ -7,21 +7,23 @@
 #coffee[open]{display:grid;grid-template-columns:100%;place-items:center;animation:none}
 #coffee::backdrop{background:transparent;backdrop-filter:none}
 .desktopWood{
- position:fixed;inset:-12%;overflow:hidden;
+ will-change:opacity;
+ position:fixed;inset:0;overflow:hidden;
  background:
  radial-gradient(ellipse at 28% 24%,#ffc56c66,transparent 44%),
  radial-gradient(ellipse,#39193600 25%,#180c2bd9 76%),
- repeating-linear-gradient(1deg,#41142a22 0 2px,transparent 3px 9px,#fac38322 10px 11px,transparent 12px 23px),
- repeating-linear-gradient(0deg,#481c32 0 4px,#bc6041 5px,#884032 10px,#a75339 112px,#672941 114px)
+ linear-gradient(0deg,#41142a22 0 2px,transparent 3px 9px,#fac38322 10px 11px,transparent 12px) 0 0/100% 23px,
+ linear-gradient(0deg,#481c32 0 4px,#bc6041 5px,#884032 10px,#a75339 112px,#672941 114px) center/100% 114px
 }
 .keys{
- position:absolute;top:4%;right:4%;width:38vw;height:25vh;
+ position:absolute;top:-7%;right:-7%;width:38vw;height:25vh;
  transform:rotate(14deg);border:12px solid #21132e;border-radius:15px;
- background:repeating-linear-gradient(90deg,transparent 0 42px,#180f26 42px 49px),
- repeating-linear-gradient(#805074 0 3px,#392744 4px 37px,#150f24 38px 46px);
+ background:linear-gradient(90deg,transparent 0 42px,#180f26 42px) 0 0/49px 100%,
+ linear-gradient(#805074 0 3px,#392744 4px 37px,#150f24 38px) 0 0/100% 46px;
  box-shadow:0 8px #110e1f,0 14px 0 #38172c88
 }
 .cup{
+ will-change:transform;
  position:relative;width:var(--diameter);aspect-ratio:1;padding:calc(var(--diameter)*.038);
  border-radius:50%;background:linear-gradient(145deg,#fff8de,#ffd3ad 48%,#955369);
  box-shadow:inset 4px 5px 1px #fffce9,inset -6px -7px 1px #a25a64,0 15px #723646,0 24px 0 9px #482339,18px 36px 40px #1d091bb0;

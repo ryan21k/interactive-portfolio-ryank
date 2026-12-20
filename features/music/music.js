@@ -25,6 +25,8 @@ for(let i=0;i<albums.length;i+=2){
   link.href=url;link.target='_blank';link.rel='noopener'
   link.title=artist+' • '+title
   const img=new Image()
+  img.decoding='async'
+  img.fetchPriority='low'
   link.textContent=title
   img.alt=title
   img.onload=()=>link.replaceChildren(img)
@@ -113,15 +115,15 @@ for(const btn of document.querySelectorAll('#wallNav button')){
 $('#studio').onclick=e=>{if(e.target.id==='studio')overview()}
 async function reveal(reverse){
  if(motion.matches)return
- const opts={duration:760,fill:'both',direction:reverse?'reverse':'normal',easing:'ease-out'}
- const flash=bedroom.animate([{filter:'brightness(4) sepia(.6)'},{filter:'brightness(1)'}],opts)
- const zoom=$('#studio').animate([{scale:1.23},{scale:1}],opts)
+ const opts={duration:480,fill:'both',direction:reverse?'reverse':'normal',easing:'ease-out'}
+ const flash=$('#musicFlash').animate([{opacity:1},{opacity:0}],opts)
  await flash.finished
- flash.cancel();zoom.cancel()
+ flash.cancel()
 }
 async function openMusic(){
  if(active||inTransit)return
  inTransit=active=true
+ prepareBackground('bedroom')
  resumeAmbient=!!timer
  if(timer)$('#sound').click()
  failed=0;shuffle();startTrack()

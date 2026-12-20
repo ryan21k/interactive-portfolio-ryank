@@ -35,7 +35,7 @@ nav button:hover svg{transform:translateY(-5px)}
 dialog{width:min(540px,92vw);padding:0;background:#201832;max-height:84dvh}
 dialog[open]{animation:enter .22s ease-out}
 @keyframes enter{from{opacity:0;transform:translateY(16px)}}
-dialog::backdrop{background:#0e092394;backdrop-filter:blur(6px)}
+dialog::backdrop{background:#0e0923b8}
 .bar{display:flex;align-items:center;justify-content:space-between;background:#453156;padding:8px 14px;position:sticky;top:0}
 h2{font:bold 29px Pixel;margin:0}
 #close{font-size:25px;min-width:38px;min-height:36px}
@@ -66,7 +66,7 @@ h1{word-spacing:.13em;letter-spacing:-.035em}
 .shots button{justify-content:center}
 @media(min-aspect-ratio:2/1){#scene{width:200dvh;margin:auto}#world{background:linear-gradient(#221538,#573257,#170e25)}}
 .entering #world{overflow:hidden}
-.entering #scene{transform-origin:0 0}
+.entering #scene{transform-origin:0 0;will-change:transform}
 .entering :is(header,footer,section,.dot){animation:depart .16s ease-out forwards}
 .entering main:after{content:"";position:absolute;inset:0;background:#fff1d1;animation:portal 1.2s ease-in forwards}
 @keyframes depart{to{opacity:0}}

@@ -32,7 +32,8 @@ function makeArena(renderer){
   const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
   return new T.MeshBasicMaterial({map,side:T.DoubleSide})
  }
- const floor=art(1536,2560,c=>{
+ const floor=art(1152,1920,c=>{
+  c.scale(.75,.75)
   const crimson='#b40a31'
   c.fillStyle=crimson;c.fillRect(0,0,1536,2560)
   c.translate(768,1280);c.scale(80,80)
@@ -242,7 +243,7 @@ function makeArena(renderer){
   ray.setFromCamera({x:2*event.clientX/innerWidth-1,y:1-2*event.clientY/innerHeight},camera)
   return ray.intersectObject(booth,true).length>0
  }
- return {draw,ball,hitsBooth}
+ return {draw,ball,hitsBooth,floorTexture:floor.map}
 }
 
 function enterCourt(){
@@ -251,6 +252,7 @@ function enterCourt(){
  $('#fork').hidden=true
  $('.tunnelBar').hidden=true
  if(!tunnel){backToFork();return}
+ prepareBackground('front-office')
  const start=performance.now()
  function goLeft(now){
   const t=matchMedia('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,Math.max(0,(now-start)/2200))

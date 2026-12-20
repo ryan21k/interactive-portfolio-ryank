@@ -48,6 +48,15 @@ const pages={
 const modal=$('dialog')
 let shots=0, goals=0
 let portalBusy=false
+// Decode large backgrounds while their entrance is playing.
+const backgrounds=new Map()
+function prepareBackground(name){
+ if(backgrounds.has(name))return
+ const image=new Image()
+ image.src='assets/images/'+name+'.png'
+ backgrounds.set(name,image)
+ image.decode().catch(()=>backgrounds.delete(name))
+}
 async function zoomPortal(reverse=false,music=false,gym=false){
  const destination=gym?'gym.html':'garage.html'
  const [cx,cy,w,h]=gym?[.93,.87,.09,.11]:music?[.737,.65,.062,.13]:[.112,.35,.145,.253]
@@ -119,20 +128,16 @@ async function overhead(leaving=false,contact=false){
  const cup=coffee.querySelector('.cup')
  const x=dot.left+dot.width/2-innerWidth/2,y=dot.top+dot.height/2-cup.getBoundingClientRect().top-cup.offsetHeight/2
  const size=$('#scene').offsetHeight*.06/cup.offsetWidth
- const options={duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:leaving?750:1150,
+ const options={duration:matchMedia('(prefers-reduced-motion: reduce)').matches?0:leaving?550:850,
   direction:leaving?'reverse':'normal',easing:'cubic-bezier(.42,0,.23,1)'}
  const animations=[
-  $('main').animate([
-   {transform:'none',opacity:1},
-   {transform:`perspective(1200px) translate(${-x*.42}px,${-y*.52}px) rotateX(35deg)`,opacity:0,offset:.64},
-   {opacity:0}],options),
   cup.animate([
    {transform:`translate(${x}px,${y}px) scale(${size}) rotateX(79deg)`,opacity:0},
    {transform:`translate(${x*.62}px,${y*.95}px) scale(.3) rotateX(56deg)`,opacity:1,offset:.34},
    {transform:'none',offset:.85},{transform:'none'}],options),
+  // Keep the full-screen desk flat. Only the mug needs perspective motion.
   coffee.querySelector('.desktopWood').animate([
-   {opacity:0,transform:'perspective(900px) rotateX(52deg) translateY(22%)'},
-   {opacity:1,transform:'none',offset:.82},{opacity:1}],options),
+   {opacity:0},{opacity:1,offset:.7},{opacity:1}],options),
   coffee.querySelector('.bio').animate([{opacity:0},{opacity:0,offset:.68},{opacity:1}],options),
   $('#coffeeBack').animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],options)
  ]

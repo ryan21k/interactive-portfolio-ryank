@@ -30,7 +30,8 @@ function texture(w,h,draw){
  map.anisotropy=4
  return map
 }
-const studio=texture(1024,512,c=>{
+const studio=texture(512,256,c=>{
+ c.scale(.5,.5)
  const gradient=c.createLinearGradient(0,0,0,512)
  for(const [y,col] of [[0,'#878ea4'],[.3,'#363e55'],[.46,'#b7c6de'],[.53,'#12121b'],[1,'#535567']])gradient.addColorStop(y,col)
  c.fillStyle=gradient;c.fillRect(0,0,1024,512)
@@ -53,19 +54,28 @@ function patch(parent,mat,m,n,sample){
  geo.computeVertexNormals()
  return mesh(parent,geo,mat)
 }
-function line(group,mat,r,points){
+function tube(r,points){
  const curve=new T.CatmullRomCurve3(points.map(p=>new T.Vector3(...p)))
- return mesh(group,new T.TubeGeometry(curve,Math.max(6,points.length*2),r,6),mat)
+ return new T.TubeGeometry(curve,Math.max(6,points.length*2),r,6)
 }
+function line(group,mat,r,points){
+ return mesh(group,tube(r,points),mat)
+}
+const sphereGeometry=new T.SphereGeometry(1,24,14)
 function oval(group,mat,x,y,z,a,b,c){
- const obj=mesh(group,new T.SphereGeometry(1,24,14),mat,x,y,z)
+ const obj=mesh(group,sphereGeometry,mat,x,y,z)
  obj.scale.set(a,b,c)
  return obj
 }
-function wheel(g,s,z,cad){
+const wheelParts=new Map()
+function wheelPart(key,create){
+ if(!wheelParts.has(key))wheelParts.set(key,create())
+ return wheelParts.get(key)
+}
+function wheel(g,s,z,cad,covered=false){
  const y=.362,x=.825*s
- const disc=(r,d,w,mat)=>mesh(g,new T.CylinderGeometry(r,r,w,64),mat,x+s*d,y,z).rotation.z=Math.PI/2
- const ring=(r,d,t,mat)=>mesh(g,new T.TorusGeometry(r,t,10,64),mat,x+s*d,y,z).rotation.y=Math.PI/2
+ const disc=(r,d,w,mat)=>mesh(g,wheelPart('disc'+r+':'+w,()=>new T.CylinderGeometry(r,r,w,64)),mat,x+s*d,y,z).rotation.z=Math.PI/2
+ const ring=(r,d,t,mat)=>mesh(g,wheelPart('ring'+r+':'+t,()=>new T.TorusGeometry(r,t,10,64)),mat,x+s*d,y,z).rotation.y=Math.PI/2
  disc(.362,0,.236,rubber)
  ring(.331,.108,.031,rubber)
  disc(.292,.124,.022,black)
@@ -73,13 +83,17 @@ function wheel(g,s,z,cad){
  ring(.282,.149,.009,chrome)
  ring(.268,.146,.009,black)
  oval(g,paint(0xca1612),x+s*.148,y,z-.175,.018,.111,.046)
- for(let i=0;i<(cad?6:5);i++){
-  const a=2*Math.PI*i/(cad?6:5)
+ // Rotate two shared spoke shapes around the axle. The Phantom has solid covers.
+ const count=covered?0:cad?6:5
+ for(let i=0;i<count;i++){
+  const a=2*Math.PI*i/count
   for(const branch of [-1,1]){
-   const spoke=(r,offset,d)=>[x+s*d,y+r*Math.cos(a+offset),z+r*Math.sin(a+offset)]
-   const path=[spoke(.035,0,.154),spoke(.13,.055*branch,.166),spoke(.27,branch*.21+.08,.15)]
-   line(g,black,cad?.012:.017,path)
-   line(g,chrome,.003,path.map(([x,y,z])=>[x+s*.014,y,z]))
+   const spoke=r=>wheelPart(`spoke:${s}:${branch}:${r}`,()=>{
+    const point=(radius,offset,d)=>[s*d,radius*Math.cos(offset),radius*Math.sin(offset)]
+    return tube(r,[point(.035,0,.154),point(.13,.055*branch,.166),point(.27,branch*.21+.08,.15)])
+   })
+   mesh(g,spoke(cad?.012:.017),black,x,y,z).rotation.x=a
+   mesh(g,spoke(.003),chrome,x+s*.014,y,z).rotation.x=a
   }
  }
  disc(.056,.166,.024,black);ring(.045,.18,.003,chrome)
@@ -327,13 +341,12 @@ function flagship(phantom){
   for(const z of phantom?[-1.44,-.49]:[-.63])line(g,black,.023,[pane(z,0),pane(z,1)])
   for(const z of [-axle,axle]){
    const start=g.children.length
-   wheel(g,s,z,false)
+   wheel(g,s,z,false,phantom)
    if(phantom){
     for(const obj of g.children.slice(start)){
      obj.position.y*=1.12;obj.position.z=z+(obj.position.z-z)*1.12
      obj.scale.multiplyScalar(1.12)
      obj.position.x-=s*.039
-     if(obj.geometry.type==="TubeGeometry")obj.visible=false
     }
     oval(g,black,s*1.019,.406,z,.019,.303,.303)
     for(const radius of [.293,.084])mesh(g,new T.TorusGeometry(radius,.011,8,48),radius>.2?chrome:gold,s*1.039,.406,z).rotation.y=1.571
@@ -616,7 +629,9 @@ window.addEventListener('pageshow',e=>{
  document.body.classList.remove('leaving')
  get('#arrival').getAnimations().forEach(a=>a.cancel())
 })
-resize();choose(-1)
+renderer.setSize(innerWidth,innerHeight)
+camera.aspect=innerWidth/innerHeight
+choose(-1)
 
 
 

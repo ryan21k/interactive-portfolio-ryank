@@ -75,6 +75,19 @@ function buildTunnel(){
  for(let i=0;i<9;i++)panel(scene,0,.25+.54*i,.32,.4,.06,.03,steel)
  const movingLight=new T.PointLight(0xffe6fa,39,11)
  scene.add(movingLight)
+ // The passage never moves. Draw its hundreds of panels in material batches.
+ scene.updateMatrixWorld()
+ const batches=new Map()
+ scene.traverse(obj=>{
+  if(obj.geometry!==cube)return
+  if(!batches.has(obj.material))batches.set(obj.material,[])
+  batches.get(obj.material).push(obj)
+ })
+ for(const [material,parts] of batches){
+  const batch=new T.InstancedMesh(cube,material,parts.length)
+  parts.forEach((part,i)=>{batch.setMatrixAt(i,part.matrixWorld);part.removeFromParent()})
+  scene.add(batch)
+ }
  let effects
  return (progress,branch=0,right=false)=>{
   if(right&&!effects)effects=walkoutEffects(T,scene,panel)
@@ -104,13 +117,31 @@ function buildTunnel(){
   const label=new T.Vector3(-2.7,4.1,.25).project(camera)
   sports.style.setProperty('--left',(1+label.x)*50+'%')
   sports.style.setProperty('--top',Math.max(19,(1-label.y)*50)+'%')
+  return renderer
  }
+}
+// Prepare the next scenes between frames while the visitor chooses a lane.
+function prepareLanes(renderer){
+ const idle=window.requestIdleCallback?.bind(window) || (fn=>setTimeout(fn,80))
+ const tasks=[
+  ()=>{if(!arena)arena=makeArena(renderer)},
+  ()=>{if(!stadium)stadium=worldStadium(THREE,renderer)},
+  ()=>renderer.initTexture(arena.floorTexture),
+  ()=>renderer.initTexture(stadium.pitch.grass)
+ ]
+ function next(){
+  if(sports.hidden||!atFork)return
+  tasks.shift()()
+  if(tasks.length)idle(next)
+ }
+ idle(next)
 }
 function arrive(){
  if(atFork||sports.hidden)return
  cancelAnimationFrame(tripFrame)
  atFork=true
- tunnel?.(1)
+ const renderer=tunnel?.(1)
+ if(renderer&&(!arena||!stadium))prepareLanes(renderer)
  $('#skipTunnel').hidden=true
  $('#fork').hidden=false
  $('#basketball').focus()
@@ -143,7 +174,7 @@ function enterSports(){
  if(!tunnel||matchMedia('(prefers-reduced-motion: reduce)').matches)return arrive()
  const start=performance.now()
  function travel(now){
-  const t=Math.min(1,(now-start)/2900)
+  const t=Math.max(0,Math.min(1,(now-start)/2900))
   if(t>=1)return arrive()
   tunnel(t*t*(3-2*t))
   tripFrame=requestAnimationFrame(travel)

@@ -1,4 +1,4 @@
-#locker{position:absolute;inset:0;pointer-events:auto;overflow:auto;padding:20px;background:linear-gradient(#101126bd,#101122ed),repeating-linear-gradient(90deg,#301c44 0 4px,transparent 4px 90px);backdrop-filter:blur(6px);animation:enter .3s ease-out}
+#locker{position:absolute;inset:0;pointer-events:auto;overflow:auto;padding:20px;background:linear-gradient(#101126df,#101122f5),linear-gradient(90deg,#301c44 0 4px,transparent 4px) 0 0/90px 100%;animation:enter .3s ease-out}
 #locker .lockerContent{max-width:1060px;margin:0 auto 25px;text-align:center}
 #lockerTitle{font-size:clamp(32px,5vw,62px);color:#ffe3a3;text-shadow:0 4px #743448}
 #locker p{max-width:590px;margin:10px auto 24px;line-height:1.45}
