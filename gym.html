@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gym • IronSight</title>
+<link rel="stylesheet" href="gym.css">
+<script defer src="three.min.js"></script>
+<script defer src="squats.js"></script>
+<script defer src="gym.js"></script>
+</head>
+<body>
+<canvas aria-label="Gym with a squat rack, free weights and boxing area"></canvas>
+<header><a id="home" href="index.html#gym-return">← Room</a><h1>Gym</h1><button id="reset">Reset view</button></header>
+<div id="walk">
+<section id="weights" hidden aria-label="Free weights" aria-live="polite">
+ <button id="dismiss" aria-label="Close free weights pop-up">×</button>
+ <small>Free weights</small>
+ <article id="journey">
+  <h2>My fitness journey</h2>
+  <p>I grew up overweight. In 10th grade, I started lifting weights and working out consistently. Somewhere along the way, I fell in love with it.</p>
+  <p>I love building things with tech, too. IronSight is where those two passions meet. It lets me break down a squat and see how I move through each rep.</p>
+  <button id="favoritesLink">Favorite exercises →</button>
+ </article>
+ <article id="favorites" hidden>
+  <h2>Favorite exercises</h2>
+  <dl>
+   <dt>Chest</dt><dd>Incline dumbbell press</dd>
+   <dt>Shoulders</dt><dd>Lateral raises</dd>
+   <dt>Back</dt><dd>Lat pulldowns &amp; back extensions</dd>
+   <dt>Triceps</dt><dd>Tricep pushdowns</dd>
+   <dt>Biceps</dt><dd>Preacher curls</dd>
+   <dt>Quads</dt><dd>Leg press</dd>
+   <dt>Hamstrings</dt><dd>Romanian deadlifts</dd>
+   <dt>Calves</dt><dd>Standing calf raises</dd>
+  </dl>
+  <button id="journeyLink">← My fitness journey</button>
+ </article>
+</section>
+<button id="reopen" hidden>Free weights · My story</button>
+<button id="rack">◉ &nbsp; IronSight · Squat rack →</button>
+<div id="pad"><button data-key="w" aria-label="Forward">↑</button><button data-key="a" aria-label="Left">←</button><button data-key="s" aria-label="Back">↓</button><button data-key="d" aria-label="Right">→</button></div>
+<span id="hint">Drag to look · WASD to move</span>
+</div>
+<aside hidden>
+<h2>IronSight</h2>
+<small>3D demo · IronSight analysis</small>
+<select aria-label="Squat example"></select>
+<div class="row"><b id="phase"></b><span id="clock"></span></div>
+<div class="row"><button id="pause">Pause</button><input type="range" min="0" value="0" aria-label="Scrub through squat"></div>
+<div id="metrics"></div>
+<details>
+<summary>Reference match <b id="rating"></b></summary>
+<p id="breakdown"></p>
+<p>This demo compares a complete rep with the reference animation. IronSight measured the animated joints and detected the phases. The score is a separate illustration, not a fitness assessment.</p>
+</details>
+<a href="https://github.com/ryan21k/iron-sight" target="_blank" rel="noopener">View IronSight on GitHub ↗</a>
+</aside>
+</body></html>

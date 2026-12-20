@@ -22,6 +22,8 @@
 <link rel="stylesheet" href="office.css">
 <link rel="stylesheet" href="basketball.css">
 <link rel="stylesheet" href="sports.css">
+<link rel="stylesheet" href="locker.css">
+<script defer src="locker.js"></script>
 </head>
 <body>
 <main>
@@ -48,7 +50,36 @@
   <div id="pitchMenu" hidden>
    <h2>World Cup Arena</h2>
    <button id="repeatWalk">Replay walkout</button>
+   <button id="openLocker">My soccer story</button>
    <button id="startPens">Penalty shootout →</button>
+  </div>
+  <div id="locker" hidden role="region" aria-labelledby="lockerTitle">
+   <button id="closeLocker">← Arena</button>
+   <div class="lockerContent">
+    <h2 id="lockerTitle">My soccer story</h2>
+    <p>I’ve been playing soccer since second grade. I usually play in defense or just ahead of the back line.</p>
+    <div class="lockerLayout">
+     <div class="displayCase">
+      <h3>My favorite teams</h3>
+      <div class="scarves"><span>Real Madrid</span><span>Bayern Munich</span><span>Chelsea</span></div>
+      <h3>Players I grew up watching</h3>
+      <div id="jerseys"></div>
+     </div>
+     <div class="tactics">
+      <h3>Where I play</h3>
+      <div id="halfPitch">
+       <svg viewBox="0 0 340 270" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M8 10H332V257H8Z M126 10a44 44 0 0 0 88 0 M72 257V177H268V257 M126 257V230H214V257 M134 177Q170 134 206 177 M151 257V267H189V257"/>
+        <circle cx="170" cy="204" r="2"/>
+       </svg>
+       <button aria-pressed="true" aria-label="Center-back">CB</button>
+       <button aria-pressed="false" aria-label="Right-back">RB</button>
+       <button aria-pressed="false" aria-label="Central defensive midfielder">CDM</button>
+      </div>
+      <div id="roleDetails" aria-live="polite"></div>
+     </div>
+    </div>
+   </div>
   </div>
   <div id="pens" hidden>
    <button id="penBack">← Arena</button>

@@ -11,7 +11,7 @@ for(const [page,[color,base,detail]] of Object.entries(icons)){
 }
 const spots = [
  [48.5,58,'Projects'],[11,34,'Dream garage'],[16.3,54,'Sports'],[26.5,72,'About'],
- [73.5,66,'Music'],[90,53,'TV'],[93,86,'IronSight'],[38,34,'Hiking'],[92,30,'Experience']
+ [73.5,66,'Music'],[90,53,'TV'],[93,86,'Gym'],[38,34,'Hiking'],[92,30,'Experience']
 ]
 for(const [x,y,page] of spots){
   $('#scene').innerHTML+=`<button class="dot" style="left:${x}%;top:${y}%" data-page="${page}"><span>${page}</span></button>`
@@ -34,7 +34,7 @@ const jobs=[
 const shows=['Friends','The Office','Abbott Elementary','Ted Lasso']
 let channel=0
 const pages={
- Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Hiking','Sports','IronSight'].map(p=>go(p)).join(''),
+ Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Hiking','Sports','Gym'].map(p=>go(p)).join(''),
  Soccer:()=>`<h3>Penalty shootout</h3><p>Pick a corner or shoot down the middle. How many can you score in five shots?</p><div class="goal"><span>🧤</span><i>⚽</i></div><div class="shots">${['Left','Center','Right'].map((d,i)=>'<button data-shot="'+i+'">'+d+'</button>').join('')}</div><p id="score" aria-live="polite">0 goals · 0 of 5 shots</p>`,
  About:()=>`<h3>Hey, I’m Ryan.</h3><p>I’m studying computer engineering at Texas A&M in College Station, with minors in mathematics and AI in business. I expect to graduate in December 2027.</p><p>I like building software around the things I do after class. Basketball got me thinking about how teams value trades. Weightlifting gave me a computer vision problem to solve.</p><small>Python · C++ · SQL · JavaScript · React · FastAPI</small>${go('Projects')}${go('Contact')}`,
  GMVision:()=>`<h3>Would you make the trade?</h3><p>My NBA simulator weighs player performance, age and contracts across 5,173 player-seasons. It checks salary cap constraints and estimates how a trade changes a roster.</p><p>I trained a 150-tree random forest on 360 team-seasons. Its predictions were off by 6.83 wins on average.</p><small>Python · pandas · scikit-learn · NBA API</small>${link(github+'/nba-offseason-simulator','View on GitHub')}${go('Projects','All projects')}`,
@@ -49,24 +49,26 @@ const pages={
 const modal=$('dialog')
 let shots=0, goals=0
 let portalBusy=false
-async function zoomPortal(reverse=false,music=false){
+async function zoomPortal(reverse=false,music=false,gym=false){
+ const destination=gym?'gym.html':'garage.html'
+ const [cx,cy,w,h]=gym?[.93,.87,.09,.11]:music?[.737,.65,.062,.13]:[.112,.35,.145,.253]
  if(portalBusy)return
  modal.close()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  if(!reverse&&!music)location.href='garage.html'
+  if(!reverse&&!music)location.href=destination
   return
  }
  portalBusy=true
  const scene=$('#scene'), room=$('#world')
  // The menu can open the garage while the painting is offscreen on phones.
- const posterX=scene.offsetWidth*(music?.737:.112)
+ const posterX=scene.offsetWidth*cx
  if(posterX<room.scrollLeft||posterX>room.scrollLeft+room.clientWidth)
   room.scrollLeft=posterX-room.clientWidth/2
  const rect=scene.getBoundingClientRect()
- const scale=Math.max(innerWidth/(rect.width*(music?.062:.145)),innerHeight/(rect.height*(music?.13:.253)))
+ const scale=Math.max(innerWidth/(rect.width*w),innerHeight/(rect.height*h))
  function frame(k,progress){
   const x=(innerWidth/2-rect.left)*progress-posterX*(k-1+progress)
-  const y=(innerHeight/2-rect.top)*progress-rect.height*(music?.65:.35)*(k-1+progress)
+  const y=(innerHeight/2-rect.top)*progress-rect.height*cy*(k-1+progress)
   return `translate3d(${x}px,${y}px,0) scale(${k})`
  }
  document.body.classList.add('entering')
@@ -81,8 +83,8 @@ async function zoomPortal(reverse=false,music=false){
  }finally{
   if(reverse||music)resetRoom()
   else{
-   history.replaceState({garage:true},'')
-   location.href='garage.html#arrival'
+   history.replaceState({garage:!gym,gym},'')
+   location.href=destination+'#arrival'
   }
  }
 }
@@ -95,9 +97,10 @@ function resetRoom(){
 }
 window.addEventListener('pageshow',e=>{
  if(e.persisted)resetRoom()
- if(location.hash==='#return'||history.state?.garage){
+ const gym=location.hash==='#gym-return'||history.state?.gym
+ if(gym||location.hash==='#return'||history.state?.garage){
   history.replaceState(null,'',location.href.split('#')[0])
-  zoomPortal(true)
+  zoomPortal(true,false,gym)
  }
 })
 function openPage(page,fromMonitor=false){
@@ -106,6 +109,7 @@ function openPage(page,fromMonitor=false){
  modal.classList.toggle('workspace',page==='Projects')
  if(page==='Projects'){showProjects(fromMonitor);return}
  if(page==='Music'){openMusic();return}
+ if(page==='Gym'){zoomPortal(false,false,true);return}
  if(page==='Dream garage'){zoomPortal();return}
  shots=goals=0
  $('#heading').textContent=page==='Kumon'?'Kumon CICO':page

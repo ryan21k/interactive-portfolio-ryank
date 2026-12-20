@@ -231,6 +231,7 @@ function skipWalk(){
  revealPitch(tunnel(1,1,true),true)
 }
 function exitPitch(){
+ if(!$('#locker').hidden)return closeLocker()
  if(!$('#pens').hidden)return closePenalties()
  cancelAnimationFrame(walkFrame)
  pitchCanvas.style.filter=''
