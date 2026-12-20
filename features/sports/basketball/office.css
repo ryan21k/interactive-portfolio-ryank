@@ -2,7 +2,7 @@
 #office{animation:officeEntry .6s ease-out}
 @keyframes officeEntry{from{opacity:0;transform:scale(1.23);filter:brightness(2)}}
 #deskView{overflow-x:auto;scrollbar-width:none}
-#desk{position:relative;width:100%;height:100%;background:url(front-office.png) center/100% 100%;container-type:inline-size}
+#desk{position:relative;width:100%;height:100%;background:url(../../../assets/images/front-office.png) center/100% 100%;container-type:inline-size}
 #desk button{position:absolute}
 #desk .monitor{top:46.2%;height:21.6%;flex-direction:column;justify-content:space-evenly;gap:0;padding:0 1.3%;border:0;border-radius:0;background:linear-gradient(#211936,#0d0d21);box-shadow:none;font:bold min(1.05cqw,2.1vh) monospace;color:#fff3d8;text-transform:none;animation:powerUp .7s ease-out}
 @keyframes powerUp{from{opacity:0;clip-path:inset(48% 0)}to{opacity:1;clip-path:inset(0)}}

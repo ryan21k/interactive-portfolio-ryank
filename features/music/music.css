@@ -1,5 +1,5 @@
 #bedroom{position:fixed;inset:0;background:#180d2a;overflow:hidden}
-#studio{position:absolute;inset:0;background:url(bedroom.png) center/100% 100%;transition:transform .65s cubic-bezier(.2,.8,.25,1)}
+#studio{position:absolute;inset:0;background:url(../../assets/images/bedroom.png) center/100% 100%;transition:transform .65s cubic-bezier(.2,.8,.25,1)}
 #musicBar,#wallNav,#deck{display:flex;align-items:center;gap:8px}
 #musicBar{position:absolute;top:2.5%;left:2%;right:2%;justify-content:space-between;pointer-events:none}
 #musicBar button{padding:0 15px}

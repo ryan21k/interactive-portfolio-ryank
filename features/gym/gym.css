@@ -1,4 +1,4 @@
-@font-face{font-family:Pixel;src:url(pixel.woff2)}
+@font-face{font-family:Pixel;src:url(../../assets/fonts/pixel.woff2)}
 *{box-sizing:border-box}
 body{margin:0;color:#fff2dc;font:bold 14px monospace;background:#110f20;overflow:hidden}
 canvas{width:100%;height:100%;position:fixed;inset:0;touch-action:none;cursor:grab}

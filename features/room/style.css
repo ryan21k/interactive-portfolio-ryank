@@ -1,10 +1,10 @@
-@font-face{font-family:Pixel;src:url(pixel.woff2);font-weight:bold}
+@font-face{font-family:Pixel;src:url(../../assets/fonts/pixel.woff2);font-weight:bold}
 *{box-sizing:border-box}
 body{margin:0;background:#130e25;color:#fff4d9;font: bold 15px 'Courier New',monospace}
 main,#world,header,footer,section{position:absolute;inset:0}
 main{overflow:hidden}
 #world{overflow:auto;scrollbar-width:none}
-#scene{height:100%;width:100%;position:relative;background:url(room.png) center/100% 100%}
+#scene{height:100%;width:100%;position:relative;background:url(../../assets/images/room.png) center/100% 100%}
 #scene:before{content:"";position:absolute;inset:0;background:linear-gradient(#11082970,transparent 32%,transparent 75%,#10092488)}
 header{bottom:auto;padding:clamp(14px,2.3vw,38px);display:flex;gap:12px;pointer-events:none}
 button,nav,dialog,section span,#hint{color:inherit;font:inherit;background:#19132bed;border:2px solid #100b21;box-shadow:inset 0 0 0 2px #645177,0 4px #100b21;border-radius:10px}
