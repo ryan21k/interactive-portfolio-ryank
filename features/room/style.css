@@ -49,7 +49,7 @@ hr{border:0;border-top:1px solid #544064;margin:20px 0}
 #scene{width:155dvh}
 section{top:16%}h1{font-size:12.8vw}
 #full{display:none}
-footer{bottom:5%}
+footer{bottom:1.5%}
 nav{width:min(96vw,550px);padding:8px 3px}
 nav button{width:20%;font-size:clamp(10px,2.7vw,14px);min-width:0}
 nav svg{width:28px;height:28px}
@@ -69,6 +69,7 @@ h1{word-spacing:.13em;letter-spacing:-.035em}
 .entering #scene{transform-origin:0 0;will-change:transform}
 .entering :is(header,footer,section,.dot){animation:depart .16s ease-out forwards}
 .entering main:after{content:"";position:absolute;inset:0;background:#fff1d1;animation:portal 1.2s ease-in forwards}
+.entering.tvZoom main:after{background:#080810}
 @keyframes depart{to{opacity:0}}
 @keyframes portal{0%,69%{opacity:0}100%{opacity:1}}
 .returning main:after{animation-direction:reverse}

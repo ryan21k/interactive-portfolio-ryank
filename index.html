@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ryan Kappil • Computer Engineering</title>
 <link rel="stylesheet" href="features/room/style.css">
+<link rel="stylesheet" href="features/premiere/premiere.css">
+<script defer src="features/premiere/premiere.js"></script>
 <link rel="stylesheet" href="features/room/coffee.css">
 <script defer src="features/room/room.js"></script>
 <link rel="stylesheet" href="features/experience/library.css">
@@ -35,6 +37,41 @@
 <script defer src="features/sports/soccer/locker.js"></script>
 </head>
 <body>
+<div id="premiere" hidden>
+ <div id="browse">
+  <div class="streamBar">
+   <strong>RYANFLIX</strong>
+   <button id="streamHome" aria-pressed="true">Home</button>
+   <button id="streamList" aria-pressed="false">My List</button>
+   <button id="directRoom">Skip to room →</button>
+  </div>
+  <div id="feature">
+   <div id="keyArt"></div>
+   <div id="featureCopy">
+    <div id="series"></div>
+    <h2 id="featureTitle" tabindex="-1"></h2>
+    <div id="ranking"></div>
+    <p id="synopsis"></p>
+    <div class="watchActions">
+     <button id="playRoom">▶　Play</button>
+     <button id="previewRoom">Trailer</button>
+     <button id="savePick" aria-label="Add to My List">＋</button>
+    </div>
+   </div>
+  </div>
+  <div id="picks">
+   <h2 id="pickTitle">Ryan’s Top Picks</h2>
+   <div id="titles"></div>
+  </div>
+ </div>
+ <div id="bootRoom" hidden>
+  <pre id="bootLines" aria-hidden="true"></pre>
+  <div id="welcome" role="status" hidden>NORMAL PORTFOLIO WEBSITES ARE DEAD... SO I BUILT THIS. ENJOY THE SHOW AND WELCOME TO RYAN'S ROOM.
+
+INITIALIZING SEQUENCE...</div>
+  <button id="skipSequence">Skip intro →</button>
+ </div>
+</div>
 <main>
 <div id="world"><div id="scene"></div></div>
 <header>

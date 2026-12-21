@@ -26,8 +26,6 @@ window.addEventListener('resize',layout)
 const go = (page,label=page)=>`<button data-page="${page}">${label} <b>→</b></button>`
 const link = (url,label)=>`<a target="_blank" rel="noopener" href="${url}">${label} <b>↗</b></a>`
 const github='https://github.com/ryan21k'
-const shows=['Friends','The Office','Abbott Elementary','Ted Lasso']
-let channel=0
 const pages={
  Explore:()=>[...Object.keys(icons),'Dream garage','Music','TV','Travel','Sports','Gym'].map(p=>go(p)).join(''),
  Soccer:()=>`<h3>Penalty shootout</h3><p>Pick a corner or shoot down the middle. How many can you score in five shots?</p><div class="goal"><span>🧤</span><i>⚽</i></div><div class="shots">${['Left','Center','Right'].map((d,i)=>'<button data-shot="'+i+'">'+d+'</button>').join('')}</div><p id="score" aria-live="polite">0 goals · 0 of 5 shots</p>`,
@@ -36,7 +34,6 @@ const pages={
  Kumon:()=>`<h3>From barcode to attendance report</h3><p>I replaced a paid subscription with a check-in system for 310+ students and 12 employees. Barcode scans record attendance and staff hours, with live alerts and two years of reporting history.</p><small>Next.js · Supabase · Vercel</small>${link('https://kumon-cico.vercel.app/','Open site')}${go('Projects','All projects')}`,
  Resume:()=>`<h3>Ryan Kappil</h3><p>Texas A&M University · B.S. Computer Engineering<br>Expected December 2027</p>${link('assets/documents/Ryan-Kappil.pdf','View résumé (PDF)')}<a download href="assets/documents/Ryan-Kappil.pdf">Download résumé ↓</a>`,
  Contact:()=>link('mailto:ryangkappil@gmail.com','ryangkappil@gmail.com')+link('https://www.linkedin.com/in/ryan-kappil/','LinkedIn')+link(github,'GitHub'),
- TV:()=>`<div style="padding:40px 15px;text-align:center;background:#110e24;border:5px solid #53436b"><small>CH 0${channel+1} / 04</small><h3 style="font-size:32px">${shows[channel]}</h3></div><button id="next">Next channel ▷</button>`,
 }
 const modal=$('dialog')
 let shots=0, goals=0
@@ -50,18 +47,18 @@ function prepareBackground(name){
  backgrounds.set(name,image)
  image.decode().catch(()=>backgrounds.delete(name))
 }
-async function zoomPortal(reverse=false,music=false,gym=false){
+async function zoomPortal(reverse=false,overlay=false,gym=false){
  const destination=gym?'gym.html':'garage.html'
- const [cx,cy,w,h]=gym?[.93,.87,.09,.11]:music?[.737,.65,.062,.13]:[.112,.35,.145,.253]
+ const [cx,cy,w,h]=gym?[.93,.87,.09,.11]:overlay==='tv'?[.9,.53,.075,.12]:overlay?[.737,.65,.062,.13]:[.112,.35,.145,.253]
  if(portalBusy)return
  modal.close()
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  if(!reverse&&!music)location.href=destination
+  if(!reverse&&!overlay)location.href=destination
   return
  }
  portalBusy=true
  const scene=$('#scene'), room=$('#world')
- // The menu can open the garage while the painting is offscreen on phones.
+ // An endpoint selected from the menu may be offscreen on phones.
  const posterX=scene.offsetWidth*cx
  if(posterX<room.scrollLeft||posterX>room.scrollLeft+room.clientWidth)
   room.scrollLeft=posterX-room.clientWidth/2
@@ -73,6 +70,7 @@ async function zoomPortal(reverse=false,music=false,gym=false){
   return `translate3d(${x}px,${y}px,0) scale(${k})`
  }
  document.body.classList.add('entering')
+ document.body.classList.toggle('tvZoom',overlay==='tv')
  document.body.classList.toggle('returning',reverse)
  $('main').inert=true
  try{
@@ -82,7 +80,7 @@ async function zoomPortal(reverse=false,music=false,gym=false){
    {transform:frame(scale*1.65,1)}
   ],{duration:1200,fill:'forwards',direction:reverse?'reverse':'normal'}).finished
  }finally{
-  if(reverse||music)resetRoom()
+  if(reverse||overlay)resetRoom()
   else{
    history.replaceState({garage:!gym,gym},'')
    location.href=destination+'#arrival'
@@ -92,7 +90,7 @@ async function zoomPortal(reverse=false,music=false,gym=false){
 function resetRoom(){
  if(!portalBusy)return
  $('#scene').getAnimations().forEach(a=>a.cancel())
- document.body.classList.remove('entering','returning')
+ document.body.classList.remove('entering','returning','tvZoom')
  $('main').inert=false
  portalBusy=false
 }
@@ -100,7 +98,7 @@ window.addEventListener('pageshow',e=>{
  if(e.persisted)resetRoom()
  const gym=location.hash==='#gym-return'||history.state?.gym
  if(gym||location.hash==='#return'||history.state?.garage){
-  history.replaceState(null,'',location.href.split('#')[0])
+  history.replaceState({inRoom:true},'',location.href.split('#')[0])
   zoomPortal(true,false,gym)
  }
 })
@@ -143,6 +141,7 @@ $('#coffeeBack').onclick=()=>overhead(true)
 $('#coffeeContact').onclick=()=>overhead(true,true)
 coffee.oncancel=e=>{e.preventDefault();overhead(true)}
 function openPage(page,fromMonitor=false){
+ if(page==='TV'){openTV();return}
  if(page==='Travel'){modal.close();openTravel();return}
  if(page==='Sports'){enterSports();return}
  stopTerminal()
@@ -175,7 +174,6 @@ document.addEventListener('click',e=>{
    $('#score').textContent=(aim===keeper?'Saved! ':'Goal! ')+goals+' scored · '+shots+' of 5 shots'
    if(shots===5) $('.shots').innerHTML=go('Soccer','Play again')
  }
- if(e.target.id==='next'){channel=(channel+1)%shows.length;openPage('TV');$('#next').focus()}
  if(e.target.id==='view'){modal.close();document.body.classList.add('view')}
  if(e.target===modal||e.target.id==='close')modal.close()
 })

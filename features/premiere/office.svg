@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#85919a"/><stop offset="1" stop-color="#f0deb7"/></linearGradient><radialGradient id="light"><stop stop-color="#fff8cd" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#bg)" d="M0 0h640v360H0z"/><ellipse cx="320" cy="80" rx="320" ry="250" fill="url(#light)"/>
+<path d="M0 0h640v260H0z" fill="#d5e1df"/>
+<path d="M0 0h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 23h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 46h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 69h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 92h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 115h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 138h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 161h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 184h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 207h640" stroke="#667480" stroke-width="9" opacity=".6"/><path d="M0 230h640" stroke="#667480" stroke-width="9" opacity=".6"/>
+<path d="M80 0v245M540 0v245" stroke="#566570" stroke-width="5"/>
+<path d="M0 224h640v136H0z" fill="#916041"/>
+<ellipse fill="#4a312c" cx="315" cy="258" rx="179" ry="19"/>
+<path d="M376 120q115-45 69 47q-15 25-67 27" fill="none" stroke="#f2eedd" stroke-width="22"/>
+<path d="M205 78h190l-11 160q-80 32-168 0z" fill="#fffdf2"/>
+<ellipse cx="300" cy="78" rx="95" ry="19" fill="#eee6d7"/><ellipse cx="300" cy="81" rx="84" ry="13" fill="#40271e"/>
+<g font-family="Arial" font-size="31" font-weight="900" text-anchor="middle" fill="#181d29"><text x="300" y="142">WORLD’S</text><text x="300" y="175">BEST</text><text x="300" y="208">BOSS</text></g>
+<path fill="#ffdf58" d="M54 174l105-15 14 89-105 15z"/><path stroke="#41314b" stroke-width="4" d="M79 194l65-10m-62 22 54-7m-49 20 60-9"/>
+</svg>

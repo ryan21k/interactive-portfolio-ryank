@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#218ad0"/><stop offset="1" stop-color="#abe4fe"/></linearGradient><radialGradient id="light"><stop stop-color="#fff8cd" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#bg)" d="M0 0h640v360H0z"/><ellipse cx="320" cy="80" rx="320" ry="250" fill="url(#light)"/>
+<path d="M0 120h640v240H0z" fill="#386d3e"/>
+<path d="M-80 360l90 -200h48l-80 200Z" fill="#579353"/><path d="M40 360l60 -200h48l-50 200Z" fill="#579353"/><path d="M160 360l30 -200h48l-20 200Z" fill="#579353"/><path d="M280 360l0 -200h48l10 200Z" fill="#579353"/><path d="M400 360l-30 -200h48l40 200Z" fill="#579353"/><path d="M520 360l-60 -200h48l70 200Z" fill="#579353"/>
+<path d="M0 142Q320 210 640 142" stroke="#243963" stroke-width="56" fill="none"/>
+<path d="M0 142Q320 210 640 142" stroke="#ce474e" stroke-width="12" fill="none"/>
+<g transform="rotate(-4 320 122)"><rect x="155" y="51" width="330" height="123" fill="#f6d440"/><text x="320" y="139" font-family="Impact,Arial" font-weight="900" font-size="75" fill="#1f4795" text-anchor="middle">BELIEVE</text></g>
+<circle cx="318" cy="238" r="40" fill="white"/><path d="M316 218l21 16-10 21h-22l-9-21zM280 225l13 6-9 18zM340 206l-9 12 20 5zM339 271l-6-14 22-10z" fill="#182035"/>
+</svg>

@@ -7,6 +7,10 @@ need an internet connection.
 ## Layout
 
 - `index.html` contains the main room and its interactive panels.
+- `features/premiere/` contains the opening catalog, original cover art, and
+  simulated startup sequence. The silent trailer uses local screenshots in
+  `assets/images/trailer/`. Open `index.html#room` to bypass the catalog.
+  Select the TV in the room to reopen RYANFLIX without repeating the startup sequence.
 - `garage.html` and `gym.html` are standalone scenes linked from the room.
 - `features/room/` handles navigation, the main scene, and the coffee mug.
 - `features/experience/` contains the bookshelf, book-opening animation, and

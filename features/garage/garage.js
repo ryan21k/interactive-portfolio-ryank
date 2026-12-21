@@ -608,7 +608,7 @@ let leaving=false
 async function returnToRoom(){
  if(leaving)return
  if(matchMedia('(prefers-reduced-motion: reduce)').matches){
-  location.href='index.html'
+  location.href='index.html#return'
   return
  }
  leaving=true
