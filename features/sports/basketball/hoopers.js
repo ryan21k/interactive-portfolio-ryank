@@ -64,16 +64,19 @@ function createHooper(T,index){
  band(stripe,1.078,.19*build,.009,.133)
  oval(skin,0,1.692,0,.083,.125,.08)
  band(stripe,1.65,.115,.018,.091)
- addPlayerFace(T,root,skin,hair,{y:1.84,width:[.119,.126,.124,.116,.117,.127,.113][index],jaw:[.02,-.07,-.08,.04,.07,-.06,.04][index]})
- if(index!==3){
-  oval(hair,0,1.938,-.006,.125,.071,.132)
-  oval(hair,0,1.89,-.052,.124,.093,.096)
-  if(index===0||index===5)band(hair,1.96,.122,.079,.125)
- }
+ const [width,jaw,depth,brow,noseWidth,eyeSpacing,hairline]=[
+  [.118,.02,.130,.005,.024,.4,[.96,.006,.1]],
+  [.126,-.07,.137,.004,.023,.42,[.83,.009,-.2]],
+  [.124,-.08,.134,.006,.024,.37,[1.04,.027,.4]],
+  [.116,.04,.133,.003,.021,.41,null],
+  [.117,.07,.126,.005,.022,.37,[.92,.005,.34]],
+  [.128,-.1,.126,.005,.019,.43,[1.10,.022,-1.3]],
+  [.113,.04,.132,.004,.022,.41,[.84,.007,.1]]
+ ][index]
+ addPlayerFace(T,root,skin,hair,{y:1.84,width,jaw,depth,brow,noseWidth,eyeSpacing,hairline})
  if(index===2){
-  oval(hair,0,1.99,-.052,.074,.062,.074)
-  oval(hair,0,1.73,.078,.123,.123,.109)
-  oval(hair,0,1.785,.145,.072,.018,.023)
+  oval(hair,0,1.731,.083,.106,.106,.097)
+  oval(hair,0,1.787,.143,.056,.012,.016)
  }else if(index===1||index===4)oval(hair,0,1.706,.101,.054,.029,.036)
  if(index===1){
   for(const s of [-1,1])part(new T.TorusGeometry(.04,.006,6,24),white,s*.046,1.85,.147)
@@ -103,7 +106,7 @@ function createHooper(T,index){
    joints.push(()=>o.position.copy(point))
    return o
   }
-  joint(shoulder,skin,.09,.094,.099)
+  joint(shoulder,skin,.081,.077,.086)
   segment(shoulder,elbow,skin,.086,.059)
   joint(elbow,skin,.06,.059,.06)
   segment(elbow,palm,skin,.064,.038)

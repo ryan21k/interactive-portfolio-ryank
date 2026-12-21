@@ -34,10 +34,14 @@ function makeKeeper(T,id,graphic){
  torso.scale.z=.69
  oval(sleeve,0,.01,0,.198,.126,.143)
  oval(skin,0,.634,0,.076,.119,.079)
- addPlayerFace(T,root,skin,hair,{y:.798,width:[.119,.122,.12,.113][id],jaw:[-.02,.03,-.07,.08][id]})
- oval(hair,0,.891,-.003,.127,.076,.137)
- oval(hair,0,.832,-.049,.125,.105,.091)
- if(id===1||id===3)oval(hair,0,.693,.071,.094,.06,.075)
+ const [width,jaw,depth,brow,noseWidth,eyeSpacing,hairline]=[
+  [.121,-.09,.131,.004,.020,.40,[1.13,.018,-1.6]],
+  [.116,.06,.141,.007,.023,.37,[1.04,.023,1.2]],
+  [.125,-.04,.136,.006,.026,.39,[.79,.006,.4]],
+  [.114,-.05,.132,.006,.021,.43,[1.03,.012,-.7]]
+ ][id]
+ addPlayerFace(T,root,skin,hair,{y:.798,width,jaw,depth,brow,noseWidth,eyeSpacing,hairline})
+ if(id===1||id===3)oval(new T.MeshStandardMaterial({color:skin.color.clone().lerp(hair.color,id===1?.58:.39),roughness:.88}),0,.687,.08,.076,.039,.066)
  if(id===2){
   oval(dark,0,.931,0,.161,.082,.166)
   oval(dark,0,.902,.128,.142,.014,.099)
@@ -55,10 +59,10 @@ function makeKeeper(T,id,graphic){
     o.quaternion.setFromUnitVectors(up,delta.normalize())
    })
   }
-  oval(sleeve,shoulder.x,shoulder.y,0,.098,.106,.116)
-  bone(shoulder,elbow,sleeve,.092,.064)
+  oval(sleeve,shoulder.x*.91,shoulder.y-.016,0,.089,.073,.091)
+  bone(shoulder,elbow,sleeve,.079,.056)
   bone(shoulder,elbow,id===0&&s===1?white:sleeve,.086,.081,.32,.54)
-  bone(elbow,hand,id===1?skin:sleeve,.071,.045)
+  bone(elbow,hand,id===1?skin:sleeve,.060,.041)
   bone(elbow,hand,dark,.061,.065,.73,.88)
   const glove=new T.Group()
   const padding=id===0?dark:white
@@ -67,7 +71,7 @@ function makeKeeper(T,id,graphic){
   for(let i=0;i<4;i++)glove.add(oval(padding,(i-1.5)*.035,.04,.006,.019,.053+.007*(1.5-Math.abs(i-1.5)),.033))
   glove.add(oval(padding,-s*.068,-.014,.021,.028,.046,.031))
   root.add(glove)
-  const joint=oval(sleeve,0,0,0,.066,.07,.066)
+  const joint=oval(sleeve,0,0,0,.058,.058,.058)
   bone(hip,knee,sleeve,.103,.119,0,.78)
   bone(hip,knee,id===2?dark:skin,.083,.071,.7,1.08)
   bone(knee,ankle,sleeve,.076,.046)
