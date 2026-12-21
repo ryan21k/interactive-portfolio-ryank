@@ -2,6 +2,11 @@ const openTravel=(()=>{
  const dialog=$('#travel'),planet=$('#planet'),stars=$('#stars')
  const trip=$('#trip'),visit=$('#visit')
  const chapters=[...$('#chapters').children]
+ const pauseArt=$('#pauseArt')
+ pauseArt.onclick=()=>{
+  const paused=$('#landscape').classList.toggle('still')
+  pauseArt.textContent=paused?'Play art':'Pause art'
+ }
  function chapter(index){
   const guide=travelGuides[selected.name]
   chapters.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)))
@@ -11,7 +16,7 @@ const openTravel=(()=>{
   const landscape=$('#landscape')
   landscape.innerHTML=postcard(selected.name,index)
   landscape.setAttribute('aria-label',guide[index*2]+' illustration')
-  if(trip.open&&!reduced.matches)landscape.firstElementChild.animate(
+  if(trip.open&&!reduced.matches&&!landscape.classList.contains('still'))landscape.firstElementChild.animate(
    [{opacity:.25,scale:1.04},{opacity:1,scale:1}],{duration:240,easing:'ease-out'})
  }
  chapters.forEach((button,i)=>button.onclick=()=>chapter(i))
