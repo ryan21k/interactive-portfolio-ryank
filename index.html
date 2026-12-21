@@ -7,6 +7,8 @@
 <link rel="stylesheet" href="features/room/style.css">
 <link rel="stylesheet" href="features/room/coffee.css">
 <script defer src="features/room/room.js"></script>
+<link rel="stylesheet" href="features/experience/library.css">
+<script defer src="features/experience/library.js"></script>
 <link rel="stylesheet" href="features/projects/projects.css">
 <script defer src="features/projects/projects.js"></script>
 <link rel="stylesheet" href="features/music/music.css">
@@ -208,6 +210,26 @@
    <div aria-live="polite"><h3 id="topic"></h3><p id="story"></p></div>
    <a id="reading" target="_blank" rel="noopener">Read more about the tradition ↗</a>
   </div>
+ </dialog>
+</dialog>
+<dialog id="library" aria-labelledby="libraryTitle">
+ <button id="libraryExit" autofocus>← Room</button>
+ <div class="bookcase">
+  <h2 id="libraryTitle">Experience</h2>
+  <div class="shelves">
+   <div class="shelf"><h3>Technical</h3><div id="technicalBooks"></div></div>
+   <div class="shelf"><h3>Leadership</h3><div id="leadershipBooks"></div></div>
+  </div>
+  <div class="shelfHint">Select a book to open it</div>
+ </div>
+ <dialog id="reader" aria-labelledby="roleTitle">
+  <button id="shelve" autofocus>← Bookshelf</button>
+  <div id="spread">
+   <div id="titlePage"></div>
+   <div id="workPage" tabindex="0"></div>
+   <div id="binding" class="volume" aria-hidden="true"></div>
+  </div>
+  <div class="bookNav"><button id="prevBook" aria-label="Previous book">←</button><span id="bookCount"></span><button id="nextBook" aria-label="Next book">→</button></div>
  </dialog>
 </dialog>
 </body></html>

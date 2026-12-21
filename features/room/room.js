@@ -26,11 +26,6 @@ window.addEventListener('resize',layout)
 const go = (page,label=page)=>`<button data-page="${page}">${label} <b>→</b></button>`
 const link = (url,label)=>`<a target="_blank" rel="noopener" href="${url}">${label} <b>↗</b></a>`
 const github='https://github.com/ryan21k'
-const jobs=[
- ['Changepond Technologies','AI Solutions Intern · May – Aug 2026','I built a React and FastAPI portal for time off and timesheets. I also connected Gemini to a searchable library of internal policies using PostgreSQL and pgvector. Testing and reviews involved over 240 employees.'],
- ['Student Engineers’ Council','Project Developer · Jan 2026 – Present','I maintain two internal platforms at Texas A&M. My search tool lets members find and tag 119 people in event photos.'],
- ['UNT Mechanical Engineering','Machine Learning Research Fellow · May – Jul 2023','I tested linear regression and random forest models against 11,000 experimental observations and built reproducible workflows in Python and C++.']
-]
 const shows=['Friends','The Office','Abbott Elementary','Ted Lasso']
 let channel=0
 const pages={
@@ -39,7 +34,6 @@ const pages={
  GMVision:()=>`<h3>Would you make the trade?</h3><p>My NBA simulator weighs player performance, age and contracts across 5,173 player-seasons. It checks salary cap constraints and estimates how a trade changes a roster.</p><p>I trained a 150-tree random forest on 360 team-seasons. Its predictions were off by 6.83 wins on average.</p><small>Python · pandas · scikit-learn · NBA API</small>${link(github+'/nba-offseason-simulator','View on GitHub')}${go('Projects','All projects')}`,
  IronSight:()=>`<h3>Squat analysis · In progress</h3><p>I wanted to see what happens during each rep. IronSight tracks body landmarks in a lifting video, smooths out jitter and calculates joint angles to identify the phases of a squat.</p><p>It produces an annotated video and a JSON file for further analysis.</p><small>Python · OpenCV · MediaPipe</small>${link(github+'/iron-sight','View on GitHub')}${go('Projects','All projects')}`,
  Kumon:()=>`<h3>From barcode to attendance report</h3><p>I replaced a paid subscription with a check-in system for 310+ students and 12 employees. Barcode scans record attendance and staff hours, with live alerts and two years of reporting history.</p><small>Next.js · Supabase · Vercel</small>${link('https://kumon-cico.vercel.app/','Open site')}${go('Projects','All projects')}`,
- Experience:()=>jobs.map(([title,date,body])=>`<h3>${title}</h3><small>${date}</small><p>${body}</p>`).join('<hr>'),
  Resume:()=>`<h3>Ryan Kappil</h3><p>Texas A&M University · B.S. Computer Engineering<br>Expected December 2027</p>${link('assets/documents/Ryan-Kappil.pdf','View résumé (PDF)')}<a download href="assets/documents/Ryan-Kappil.pdf">Download résumé ↓</a>`,
  Contact:()=>link('mailto:ryangkappil@gmail.com','ryangkappil@gmail.com')+link('https://www.linkedin.com/in/ryan-kappil/','LinkedIn')+link(github,'GitHub'),
  TV:()=>`<div style="padding:40px 15px;text-align:center;background:#110e24;border:5px solid #53436b"><small>CH 0${channel+1} / 04</small><h3 style="font-size:32px">${shows[channel]}</h3></div><button id="next">Next channel ▷</button>`,
@@ -152,6 +146,7 @@ function openPage(page,fromMonitor=false){
  if(page==='Travel'){modal.close();openTravel();return}
  if(page==='Sports'){enterSports();return}
  stopTerminal()
+ if(page==='Experience'){modal.close();openLibrary();return}
  if(page==='About'){overhead();return}
  modal.classList.toggle('workspace',page==='Projects')
  if(page==='Projects'){showProjects(fromMonitor);return}

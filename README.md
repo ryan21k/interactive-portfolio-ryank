@@ -9,6 +9,8 @@ need an internet connection.
 - `index.html` contains the main room and its interactive panels.
 - `garage.html` and `gym.html` are standalone scenes linked from the room.
 - `features/room/` handles navigation, the main scene, and the coffee mug.
+- `features/experience/` contains the bookshelf, book-opening animation, and
+  five books covering six roles in `library.js`. The TAMU SEC book has two chapters.
 - `features/projects/`, `features/music/`, `features/gym/`, and
   `features/garage/` hold each scene’s scripts, styles, and data.
 - `features/travel/` contains the globe and destination list. The Blue Marble
