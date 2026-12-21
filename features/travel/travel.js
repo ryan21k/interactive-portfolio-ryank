@@ -8,6 +8,11 @@ const openTravel=(()=>{
   $('#topic').textContent=guide[index*2]
   $('#story').textContent=guide[index*2+1]
   $('#reading').hidden=index!==0
+  const landscape=$('#landscape')
+  landscape.innerHTML=postcard(selected.name,index)
+  landscape.setAttribute('aria-label',guide[index*2]+' illustration')
+  if(trip.open&&!reduced.matches)landscape.firstElementChild.animate(
+   [{opacity:.25,scale:1.04},{opacity:1,scale:1}],{duration:240,easing:'ease-out'})
  }
  chapters.forEach((button,i)=>button.onclick=()=>chapter(i))
  visit.onclick=()=>{
@@ -18,7 +23,6 @@ const openTravel=(()=>{
   const name=selected.name,guide=travelGuides[name]
   $('#tripTitle').textContent=name
   $('#tripStatus').textContent=selected.title+(name==='Dubai'?' · United Arab Emirates':'')
-  $('#landscape').innerHTML=postcard(name)
   $('#reading').href='https://en.wikipedia.org/wiki/'+guide[6]
   chapter(0)
   trip.showModal()

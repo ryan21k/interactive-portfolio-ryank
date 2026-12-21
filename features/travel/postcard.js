@@ -1,5 +1,5 @@
 // Small landmark silhouettes share a 400 × 300 postcard coordinate system.
-function postcard(name){
+function postcard(name,chapter=1){
  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
  const path=d=>'<path d="'+d+'"/>'
  const box=(x,y,w,h)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'
@@ -9,7 +9,7 @@ function postcard(name){
  const dome=(x,y,r)=>path('M'+(x-r)+' '+y+'Q'+(x-r)+' '+(y-r*.75)+' '+x+' '+(y-r*1.15)+'Q'+(x+r)+' '+(y-r*.75)+' '+(x+r)+' '+y+'Z')
  const peaks=(d,snow)=>path(d)+'<path fill="#ffded2" d="'+snow+'"/>'
  const clock='<circle cx="200" cy="132" r="15" fill="#ffe3a0"/><path stroke="#221d39" stroke-width="3" d="M200 120v12l8 4"/>'
- const scenes={
+ const scenes=chapter===1&&{
   'United States':repeat(2,i=>box(86+i*218,95,10,155)+box(102+i*218,95,10,155)+repeat(4,j=>box(86+i*218,103+j*24,26,6)))+box(0,195,400,7)+'<path fill="none" stroke="currentColor" stroke-width="4" d="M0 180Q72 157 99 99Q208 255 317 99Q355 175 400 180"/>'+repeat(17,i=>box(108+i*12,112+65*Math.sin(i*Math.PI/16),1,83-65*Math.sin(i*Math.PI/16))),
   Canada:path('M182 250L197 114V48H199V19H201V48H203V114L218 250Z M178 112H222L216 130H184Z')+gold(box(180,116,40,3)),
   Mexico:repeat(9,i=>box(65+12*i,235-i*14,270-i*24,15))+box(174,101,52,22)+gold(path('M186 123H214L231 250H169Z'))+repeat(22,i=>box(185-i*.72,124+i*6,30+i*1.44,2)),
@@ -42,6 +42,7 @@ function postcard(name){
  <g fill="#fff6d3">${repeat(46,i=>box(i*97%400,i*i*13%107,.9,.9))}<circle cx="276" cy="134" r="39"/></g>
  <g fill="#ffe9c2" opacity=".4">${repeat(12,i=>box(i*137%400-30,90+i*29%110,29+i*5,1.5))}</g>
  <path fill="${sky[1]}" d="M0 182L55 148L113 195L205 162L288 208L346 168L400 190V255H0Z"/>
- <g fill="${ink}" color="${ink}">${scenes[name]}${box(0,249,400,51)}</g>
+ <g fill="${ink}" color="${ink}">${chapter===1?scenes[name]:''}${box(0,249,400,51)}</g>
+ ${chapter===1?'':travelSubject(name,chapter)}
  <g fill="${sky[2]}" opacity=".48">${repeat(41,i=>box(i*53%400,254+i*7%45,4+i%19,1))}</g></svg>`
 }
