@@ -162,7 +162,7 @@ function openPage(page,fromMonitor=false){
 document.addEventListener('click',e=>{
  if(document.body.classList.contains('view')){document.body.classList.remove('view');return}
  const page=e.target.closest('[data-page]')?.dataset.page
- if(page)openPage(page,!!e.target.closest('.dot'))
+ if(page)openPage(page,!!e.target.closest('.dot, nav [data-page="Projects"]'))
  if(e.target.hasAttribute('data-shot') && shots<5){
    const aim=Number(e.target.dataset.shot), keeper=Math.floor(Math.random()*3)
    shots++
