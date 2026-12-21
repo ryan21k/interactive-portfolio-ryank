@@ -180,21 +180,24 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',()=>document.body.classList.remove('view'))
 if(!document.fullscreenEnabled)$('#full').remove()
 else $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
-let audio, timer, beat=0
-function play(){
- const note=[57,64,71,72,53,60,67,69,48,55,62,64,55,62,69,71][beat++%16]
- const oscillator=audio.createOscillator(), gain=audio.createGain(), t=audio.currentTime
- oscillator.frequency.value=440*2**((note-69)/12)
- gain.gain.setValueAtTime(0,t)
- gain.gain.linearRampToValueAtTime(.055,t+.06)
- gain.gain.exponentialRampToValueAtTime(.0001,t+2.4)
- oscillator.connect(gain).connect(audio.destination)
- oscillator.start();oscillator.stop(t+2.5)
+// Calvin Harris - I'm Not Alone (2019 Edit). Set a licensed full track path relative to index.html here.
+const fullRoomTrack=''
+const roomPreview='https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/d9/bd/50d9bdec-d59a-3295-4852-8b4e95017714/mzaf_2169548709940474698.plus.aac.p.m4a'
+const roomMusic=new Audio()
+roomMusic.preload='auto'
+roomMusic.loop=true
+roomMusic.volume=.32
+roomMusic.src=fullRoomTrack||roomPreview
+function syncRoomSound(){
+ const playing=!roomMusic.paused
+ $('#sound').setAttribute('aria-pressed',String(playing))
+ $('#waves').setAttribute('d',playing?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6')
+ $('#introSound').textContent=playing?'Mute music':'Play music'
 }
-$('#sound').onclick=()=>{
- audio??=new AudioContext()
- if(timer){clearInterval(timer);timer=null;audio.suspend()}
- else{audio.resume();play();timer=setInterval(play,430)}
- $('#sound').setAttribute('aria-pressed',String(!!timer))
- $('#waves').setAttribute('d',timer?'M16 8q4 4 0 8M19 5q7 7 0 14':'m16 9 6 6m0-6-6 6')
+function setRoomSound(on){
+ if(on)roomMusic.play().catch(syncRoomSound)
+ else roomMusic.pause()
+ syncRoomSound()
 }
+roomMusic.onpause=roomMusic.onplay=roomMusic.onerror=syncRoomSound
+$('#introSound').onclick=$('#sound').onclick=()=>setRoomSound(roomMusic.paused)

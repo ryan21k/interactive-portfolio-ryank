@@ -9,7 +9,8 @@ function makeKeeper(T,id,graphic){
  const [,color,tone,hairTone,height]=keepers[id]
  const root=new T.Group(),V=(...v)=>new T.Vector3(...v)
  const mat=color=>new T.MeshStandardMaterial({color,roughness:.8})
- const skin=mat(tone),hair=mat(hairTone),kit=mat(color),dark=mat(0x101622),white=mat(0xffffff)
+ const skin=new T.MeshStandardMaterial({color:tone,roughness:.66})
+ const hair=mat(hairTone),kit=mat(color),dark=mat(0x101622),white=mat(0xffffff)
  const sleeve=id===2?dark:kit
  const sphere=new T.SphereGeometry(1,20,14)
  function piece(geo,m,x=0,y=0,z=0){
@@ -24,30 +25,29 @@ function makeKeeper(T,id,graphic){
    c.fillStyle=(i+j)%2?'#ffffff20':'#0000001e'
    c.beginPath();c.moveTo(i*32,j*30);c.lineTo(i*32+32,j*30);c.lineTo(i*32+16,j*30+30);c.fill()
   }
+  paintKitFabric(c,512,256)
   c.fillStyle='white';c.textAlign='center';c.font='bold 64px Arial';c.fillText('1',256,160)
   c.fillRect(289,47,13,16)
  })
- const torso=piece(new T.CylinderGeometry(.237,.168,.56,32,1,false,-Math.PI),new T.MeshStandardMaterial({map:fabric}),0,.325)
+ const torsoProfile=[[.172,.045],[.183,.13],[.172,.24],[.192,.36],[.232,.49],[.216,.56],[.094,.605]]
+ const torso=piece(new T.LatheGeometry(torsoProfile.map(([r,y])=>new T.Vector2(r,y)),40,-Math.PI),new T.MeshStandardMaterial({map:fabric,roughness:.92}))
  torso.scale.z=.69
  oval(sleeve,0,.01,0,.198,.126,.143)
  oval(skin,0,.634,0,.076,.119,.079)
- oval(skin,0,.798,.02,.12,.156,.131)
+ addPlayerFace(T,root,skin,hair,{y:.798,width:[.119,.122,.12,.113][id],jaw:[-.02,.03,-.07,.08][id]})
  oval(hair,0,.891,-.003,.127,.076,.137)
  oval(hair,0,.832,-.049,.125,.105,.091)
- oval(skin,0,.79,.15,.021,.029,.019)
  if(id===1||id===3)oval(hair,0,.693,.071,.094,.06,.075)
  if(id===2){
   oval(dark,0,.931,0,.161,.082,.166)
   oval(dark,0,.902,.128,.142,.014,.099)
  }
  const poses=[-1,1].map(s=>{
-  oval(skin,s*.12,.788,0,.017,.035,.021)
-  oval(hair,s*.046,.815,.14,.012,.009,.008)
-  oval(hair,s*.046,.84,.133,.03,.007,.007)
   const shoulder=V(s*.229,.505,0),elbow=V(),hand=V(),hip=V(s*.1,0,0),knee=V(),ankle=V()
   const links=[]
   function bone(a,b,m,w,r,lo=0,hi=1){
-   const o=piece(new T.CylinderGeometry(r,w,1,14),m)
+   const geo=lo===0&&hi===1?athleteLimb(T,w,r,1.06):new T.CylinderGeometry(r,w,1,16)
+   const o=piece(geo,m)
    const delta=V(),up=V(0,1,0)
    links.push(()=>{
     o.position.lerpVectors(a,b,(lo+hi)/2)
@@ -60,7 +60,13 @@ function makeKeeper(T,id,graphic){
   bone(shoulder,elbow,id===0&&s===1?white:sleeve,.086,.081,.32,.54)
   bone(elbow,hand,id===1?skin:sleeve,.071,.045)
   bone(elbow,hand,dark,.061,.065,.73,.88)
-  const glove=oval(id===0?dark:white,0,0,0,.083,.114,.068)
+  const glove=new T.Group()
+  const padding=id===0?dark:white
+  const palm=oval(padding,0,-.024,0,.074,.08,.046)
+  glove.add(palm)
+  for(let i=0;i<4;i++)glove.add(oval(padding,(i-1.5)*.035,.04,.006,.019,.053+.007*(1.5-Math.abs(i-1.5)),.033))
+  glove.add(oval(padding,-s*.068,-.014,.021,.028,.046,.031))
+  root.add(glove)
   const joint=oval(sleeve,0,0,0,.066,.07,.066)
   bone(hip,knee,sleeve,.103,.119,0,.78)
   bone(hip,knee,id===2?dark:skin,.083,.071,.7,1.08)
@@ -77,7 +83,7 @@ function makeKeeper(T,id,graphic){
    knee.set(s*.194,-.416+.15*lift,.132+.15*stride)
    ankle.set(s*(phase===null?.29:.14),-.834+.27*lift,.35*stride)
    shoe.position.copy(ankle);shoe.position.z+=.062
-   glove.position.copy(hand);joint.position.copy(elbow)
+   glove.position.copy(hand);glove.rotation.z=s*(2.65-2.4*dive);joint.position.copy(elbow)
    links.forEach(fn=>fn())
   }
  })
@@ -88,8 +94,10 @@ function makeKeeper(T,id,graphic){
 function createPenalties({scene,cam,renderer,graphic}){
  const T=THREE,world=new T.Group()
  scene.add(world)
- const light=new T.DirectionalLight(0xfff4dc,2.1)
- light.position.set(5,12,8);world.add(light,new T.HemisphereLight(0xffffff,0xaacfaa,1.8))
+ const light=new T.DirectionalLight(0xfff4dc,1.55)
+ const rim=new T.DirectionalLight(0xaacaff,.65)
+ light.position.set(5,12,8);rim.position.set(-7,5,-9)
+ world.add(light,rim,new T.HemisphereLight(0xddeaff,0x78916d,.85))
  const models=keepers.map((_,i)=>makeKeeper(T,i,graphic))
  models.forEach(m=>world.add(m.root))
  const cube=new T.BoxGeometry()
@@ -120,8 +128,13 @@ function createPenalties({scene,cam,renderer,graphic}){
   patch.quaternion.setFromUnitVectors(new T.Vector3(0,0,1),n)
   ball.add(patch)
  }
+ const shadowMap=graphic(64,64,c=>{
+  const fade=c.createRadialGradient(32,32,4,32,32,32)
+  fade.addColorStop(0,'#000');fade.addColorStop(.5,'#0009');fade.addColorStop(1,'#0000')
+  c.fillStyle=fade;c.fillRect(0,0,64,64)
+ })
  function shadow(w,d){
-  const o=new T.Mesh(new T.CircleGeometry(1,32),new T.MeshBasicMaterial({color:0x081930,transparent:true,opacity:.38}))
+  const o=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false,opacity:.55}))
   o.rotation.x=-Math.PI/2;o.scale.set(w,d,1);world.add(o);return o
  }
  const footShade=shadow(.48,.23),ballShade=shadow(.135,.115)

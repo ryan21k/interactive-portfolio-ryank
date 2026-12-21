@@ -193,6 +193,7 @@ const openTV=(()=>{
   if(fromTV){enter();return}
   if(booting)return
   booting=true
+  setRoomSound(true)
   stopTrailer()
   find('browse').hidden=true
   const panel=find('bootRoom'),logs=find('bootLines'),message=find('welcome')
@@ -221,7 +222,10 @@ const openTV=(()=>{
   sequence=setTimeout(print,400)
  }
  find('playRoom').onclick=boot
- find('directRoom').onclick=enter
+ find('directRoom').onclick=()=>{
+  if(!fromTV)setRoomSound(true)
+  enter()
+ }
  find('skipSequence').onclick=enter
  screen.onkeydown=e=>{
   if(e.key!=='Escape')return

@@ -124,8 +124,8 @@ async function openMusic(){
  if(active||inTransit)return
  inTransit=active=true
  prepareBackground('bedroom')
- resumeAmbient=!!timer
- if(timer)$('#sound').click()
+ resumeAmbient=!roomMusic.paused
+ if(resumeAmbient)setRoomSound(false)
  failed=0;shuffle();startTrack()
  overview()
  await zoomPortal(false,true)
@@ -145,7 +145,7 @@ async function closeMusic(){
  await zoomPortal(true,true)
  $('main').inert=false
  $('.dot[data-page="Music"]').focus({preventScroll:true})
- if(resumeAmbient)$('#sound').click()
+ if(resumeAmbient)setRoomSound(true)
  inTransit=false
 }
 $('#leaveMusic').onclick=()=>{if(!inTransit)history.back()}

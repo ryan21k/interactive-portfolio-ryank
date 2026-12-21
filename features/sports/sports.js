@@ -161,8 +161,8 @@ function setTunnelSound(enabled){
 }
 function enterSports(){
  modal.close()
- ambientWasOn=!!timer
- if(ambientWasOn)$('#sound').click()
+ ambientWasOn=!roomMusic.paused
+ if(ambientWasOn)setRoomSound(false)
  $('main').inert=true
  sports.hidden=false
  $('#fork').hidden=true
@@ -188,7 +188,7 @@ function leaveSports(page){
  tunnelMusic.currentTime=0
  sports.hidden=true
  $('main').inert=false
- if(ambientWasOn)$('#sound').click()
+ if(ambientWasOn)setRoomSound(true)
  $('.dot[data-page="Sports"]').focus({preventScroll:true})
  if(page)openPage(page)
 }

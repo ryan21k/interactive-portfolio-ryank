@@ -16,7 +16,8 @@ function createHooper(T,index){
  const scale=height/2
  root.scale.setScalar(scale)
  const material=color=>new T.MeshStandardMaterial({color,roughness:.82})
- const skin=material(tone),cloth=material(kit),stripe=material(trim),hair=material(0x140f10)
+ const skin=new T.MeshStandardMaterial({color:tone,roughness:.66})
+ const cloth=material(kit),stripe=material(trim),hair=material(0x140f10)
  const white=material(0xf7f5eb),black=material(0x17151d),red=material(0xc41128)
  const sphere=new T.SphereGeometry(1,20,14)
  function part(geo,mat,x=0,y=0,z=0){
@@ -41,6 +42,7 @@ function createHooper(T,index){
  c.fillStyle=css(kit);c.fillRect(0,0,1536,768)
  c.fillStyle=css(trim)
  for(const x of [0,768,1536])c.fillRect(x-14,0,28,768)
+ paintKitFabric(c,1536,768)
  c.textAlign='center';c.fillStyle=css(ink)
  for(const x of [384,1152]){
   c.font='900 82px Arial'
@@ -62,16 +64,7 @@ function createHooper(T,index){
  band(stripe,1.078,.19*build,.009,.133)
  oval(skin,0,1.692,0,.083,.125,.08)
  band(stripe,1.65,.115,.018,.091)
- oval(skin,0,1.844,.013,.122,.153,.133)
- oval(skin,0,1.789,.036,.106,.101,.109)
- oval(skin,0,1.818,.148,.023,.031,.025)
- oval(material(0x522925),0,1.764,.141,.041,.006,.006)
- for(const s of [-1,1]){
-  oval(skin,s*.12,1.826,0,.018,.038,.023)
-  oval(white,s*.044,1.853,.137,.022,.007,.006)
-  oval(hair,s*.044,1.853,.142,.009,.009,.005)
-  oval(hair,s*.046,1.876,.134,.032,.008,.007).rotation.z=s*.12
- }
+ addPlayerFace(T,root,skin,hair,{y:1.84,width:[.119,.126,.124,.116,.117,.127,.113][index],jaw:[.02,-.07,-.08,.04,.07,-.06,.04][index]})
  if(index!==3){
   oval(hair,0,1.938,-.006,.125,.071,.132)
   oval(hair,0,1.89,-.052,.124,.093,.096)
@@ -95,7 +88,8 @@ function createHooper(T,index){
   const joints=[]
   // Mesh segments share joint coordinates, including the cuffs and socks.
   function segment(a,b,mat,r1,r2,lo=0,hi=1){
-   const obj=part(new T.CylinderGeometry(r2,r1,1,18),mat)
+   const geo=mat===skin&&lo===0&&hi===1?athleteLimb(T,r1,r2,1.07):new T.CylinderGeometry(r2,r1,1,18)
+   const obj=part(geo,mat)
    const delta=V()
    joints.push(()=>{
     obj.position.lerpVectors(a,b,(lo+hi)/2)
@@ -128,14 +122,16 @@ function createHooper(T,index){
   if(index===4&&s===1)segment(knee,ankle,white,.08,.079,.06,.13)
   const sneaker=oval(shoe,0,0,0,.078,.067,.154)
   const sole=oval(index===4?red:white,0,0,0,.08,.028,.162)
+  const laces=[0,1,2].map(()=>oval(white,0,0,0,.032,.003,.006))
   return (phase,lift,bend,follow)=>{
    const running=phase!==null
    const stride=running?s*Math.sin(phase):0
    const step=running?Math.max(0,s*Math.cos(phase)):0
    ankle.set(s*.139,.095+bend+.24*step-(running?.04*Math.abs(Math.sin(phase))/scale:0),.32*stride+s*.035)
    knee.set(s*.129,.548+bend*.5+.11*step,.085+.19*stride+1.17*bend)
-   sneaker.position.copy(ankle).add(V(0,-.027,.063))
-   sole.position.copy(ankle).add(V(0,-.068,.063))
+   sneaker.position.copy(ankle);sneaker.position.y-=.027;sneaker.position.z+=.063
+   sole.position.copy(ankle);sole.position.y-=.068;sole.position.z+=.063
+   laces.forEach((lace,i)=>lace.position.set(ankle.x,ankle.y+.039-i*.003,ankle.z+.066+i*.023))
    if(running){
     elbow.set(s*.29,1.24,-.185*stride)
     palm.set(s*.256,1.063,.22-.36*stride)

@@ -29,7 +29,7 @@ function makeArena(renderer){
  }
  function art(w,h,draw){
   const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'))
-  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=8
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;map.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy())
   return new T.MeshBasicMaterial({map,side:T.DoubleSide})
  }
  const floor=art(1152,1920,c=>{
@@ -40,8 +40,13 @@ function makeArena(renderer){
   c.save();c.beginPath();c.rect(-7.62,-14.32,15.24,28.64);c.clip()
   for(let i=-52;i<52;i++){
    for(let z=-17+Math.random()*2;z<15;z+=2.1){
-    c.fillStyle='hsl(33 60% '+(66+Math.random()*13)+'%)';c.fillRect(i*.15,z,.152,2.103)
-    c.fillStyle='#9d532c35';c.fillRect(i*.15,z,.009,2.1)
+    const x=i*.15
+    c.fillStyle='hsl(35 49% '+(61+Math.random()*14)+'%)';c.fillRect(x,z,.152,2.103)
+    c.fillStyle='#6b41253b';c.fillRect(x,z,.008,2.1);c.fillRect(x,z,.15,.009)
+    for(let grain=0;grain<5;grain++){
+     c.fillStyle=grain%2?'#633b2226':'#ffe6ba40'
+     c.fillRect(x+.013+Math.random()*.12,z+Math.random()*1.3,.004+Math.random()*.007,.15+Math.random()*.64)
+    }
    }
   }
   c.restore()
@@ -61,7 +66,18 @@ function makeArena(renderer){
    c.rotate(Math.PI)
   }
  })
- add(new T.PlaneGeometry(19.2,32),floor,0,0,0).rotation.x=-Math.PI/2
+ const hardwood=new T.MeshStandardMaterial({map:floor.map,roughness:.33})
+ add(new T.PlaneGeometry(19.2,32),hardwood,0,0,0).rotation.x=-Math.PI/2
+ const varnish=art(256,512,c=>{
+  c.globalCompositeOperation='lighter'
+  for(const x of [38,128,218])for(const y of [94,256,418]){
+   const glow=c.createRadialGradient(x,y,0,x,y,65)
+   glow.addColorStop(0,'#fff2d72c');glow.addColorStop(.38,'#fff2d713');glow.addColorStop(1,'#fff2d700')
+   c.fillStyle=glow;c.fillRect(x-65,y-65,130,130)
+  }
+ })
+ varnish.transparent=true;varnish.depthWrite=false;varnish.blending=T.AdditiveBlending
+ add(new T.PlaneGeometry(19.2,32),varnish,0,.002,0).rotation.x=-Math.PI/2
  const banner=art(1536,128,c=>{
   c.fillStyle='#aa0627';c.fillRect(0,0,1536,128)
   c.fillStyle='#fff';c.textAlign='center';c.font='italic 900 86px Arial'
@@ -121,8 +137,10 @@ function makeArena(renderer){
   const seam=new T.Mesh(new T.TorusGeometry(.12,.0022,6,48),black)
   seam.rotation.y=a;ball.add(seam)
  }
- const lamp=new T.DirectionalLight(0xffffff,2.3)
- lamp.position.set(3,8,3);scene.add(lamp,new T.HemisphereLight(0xffedd9,0x652e24,1.6))
+ const lamp=new T.DirectionalLight(0xffefd9,1.45)
+ const fill=new T.DirectionalLight(0xcbdfff,.65)
+ lamp.position.set(3,8,3);fill.position.set(-8,6,-10)
+ scene.add(lamp,fill,new T.HemisphereLight(0xf0f4ff,0xb58c69,.8))
  // Visitors' entrance through the east seating bank.
  const blue=basic(0x54e2ff)
  block(13,-.08,-5,8,.15,3.6,black)

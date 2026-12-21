@@ -94,18 +94,21 @@ function worldStadium(T,renderer){
   const mesh=new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,...style}))
   mesh.position.set(x,y,z);scene.add(mesh);return mesh
  }
- const grass=graphic(1152,1536,c=>{
-  c.scale(1152/84,1536/120)
+ const grass=graphic(2048,2048,c=>{
+  c.scale(2048/84,2048/120)
   c.translate(42,60)
   c.fillStyle='#186346';c.fillRect(-42,-60,84,120)
   for(let i=0;i<18;i++){
-   c.fillStyle=i%2?'#35995a':'#2a884d'
+   c.fillStyle=i%2?'#477b43':'#3c7040'
    c.fillRect(-34,-52.5+105*i/18,68,5.85)
   }
-  for(const color of ['#021d1426','#c9ffb21c']){
+  for(const color of ['#16281035','#bdd19040','#4d381b30']){
    c.fillStyle=color
-   for(let i=0;i<12000;i++)c.fillRect(Math.random()*84-42,Math.random()*120-60,.11,.21)
+   for(let i=0;i<48000;i++)c.fillRect(Math.random()*84-42,Math.random()*120-60,.02+Math.random()*.06,.04+Math.random()*.15)
   }
+  const floodlights=c.createRadialGradient(0,0,14,0,0,65)
+  floodlights.addColorStop(0,'#cfe4ff17');floodlights.addColorStop(1,'#05112152')
+  c.fillStyle=floodlights;c.fillRect(-42,-60,84,120)
   c.strokeStyle='#fff';c.lineWidth=.17
   c.strokeRect(-34,-52.5,68,105)
   c.beginPath();c.arc(0,0,9.15,0,Math.PI*2);c.stroke()
@@ -119,18 +122,25 @@ function worldStadium(T,renderer){
  })
  part(new T.PlaneGeometry(84,120),{map:grass},0,0,0).rotation.x=-Math.PI/2
  part(new T.PlaneGeometry(200,200),{color:0x112739},0,-.04,0).rotation.x=-Math.PI/2
- const net=graphic(512,160,c=>{
-  c.fillStyle='#ffffffad'
-  for(let i=0;i<512;i+=10){c.fillRect(i,0,1,160);c.fillRect(0,i,512,1)}
- })
+ function netting(w,h){
+  return graphic(w,h,c=>{
+   c.strokeStyle='#e4e9ebbc';c.lineWidth=1.5
+   c.beginPath()
+   for(let x=0;x<w;x+=14){c.moveTo(x,0);c.lineTo(x,h)}
+   for(let y=0;y<h;y+=14){c.moveTo(0,y);c.lineTo(w,y)}
+   c.stroke()
+  })
+ }
+ const sideNet=netting(140,168),backNet=netting(504,168),roofNet=netting(504,140)
+ const wire=map=>({map,transparent:true,depthWrite:false})
  for(const s of [-1,1]){
   for(const x of [-3.66,3.66]){
    part(new T.CylinderGeometry(.08,.08,2.44),{color:white},x,1.22,s*52.5)
-   part(new T.PlaneGeometry(2,2.44),{map:net,transparent:true},x,1.22,s*53.5).rotation.y=Math.PI/2
+   part(new T.PlaneGeometry(2,2.44),wire(sideNet),x,1.22,s*53.5).rotation.y=Math.PI/2
   }
   part(new T.BoxGeometry(7.48,.16,.16),{color:white},0,2.44,s*52.5)
-  part(new T.PlaneGeometry(7.32,2.44),{map:net,transparent:true},0,1.22,s*54.5)
-  part(new T.PlaneGeometry(7.32,2),{map:net,transparent:true},0,2.44,s*53.5).rotation.x=Math.PI/2
+  part(new T.PlaneGeometry(7.32,2.44),wire(backNet),0,1.22,s*54.5)
+  part(new T.PlaneGeometry(7.32,2),wire(roofNet),0,2.44,s*53.5).rotation.x=Math.PI/2
  }
  // Continuous oval stands and LED ribbons.
  function ring(y,height,r,spread,style){
