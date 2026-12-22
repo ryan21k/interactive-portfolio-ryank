@@ -1,9 +1,16 @@
+@font-face{
+ font-family:Bookshelf C;
+ src:url(../../assets/fonts/bookshelf-pixel.woff2) format('woff2');
+ font-weight:700;
+ unicode-range:U+0043,U+0063
+}
 #library,#reader{
  width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;
  padding:0;box-shadow:none;overflow-x:hidden;animation:none
 }
 #library{
  --book:min(16.4vw,38dvh,226px);
+ --book-lettering:'Bookshelf C',Pixel,monospace;
  background:radial-gradient(ellipse at 50% 42%,#c6634244,transparent 72%),
  linear-gradient(0deg,#140d21aa,transparent 55%,#150d20aa),
  repeating-linear-gradient(90deg,#371b29 0 3px,#502538 4px,#421d2f 22px,#351927 80px)
@@ -11,10 +18,10 @@
 #library::backdrop{background:transparent}
 #libraryExit,#shelve{position:fixed;top:16px;left:16px;z-index:3;padding:0 16px}
 .bookcase{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:68px 0 35px}
-#libraryTitle{font:bold clamp(44px,6vw,86px)/1 Pixel;color:#ffeec9;text-shadow:0 5px #9f4d54,0 9px #1b0b1c;margin-bottom:5vh}
+#libraryTitle{font:bold clamp(44px,6vw,86px)/1 var(--book-lettering);color:#ffeec9;text-shadow:0 5px #9f4d54,0 9px #1b0b1c;margin-bottom:5vh}
 .shelves{display:flex;justify-content:center;gap:3vw}
 .shelf{text-align:center;position:relative}
-.shelf h3{color:#ffce87;font:700 clamp(16px,2vw,26px) Pixel;letter-spacing:2px;text-transform:uppercase;margin-bottom:26px}
+.shelf h3{color:#ffce87;font:700 clamp(16px,2vw,26px) var(--book-lettering);letter-spacing:2px;text-transform:uppercase;margin-bottom:26px}
 .shelf h3:before,.shelf h3:after{content:'✦';font:14px serif;margin:0 14px;vertical-align:middle}
 .shelf>div{display:flex;justify-content:center;gap:1.3vw;padding:0 1vw 5px}
 .shelf:after{content:'';display:block;height:24px;border-radius:3px;background:linear-gradient(#ffbc77 0 9%,#b95e38 10% 29%,#773132 30% 85%,#481d24 86%);box-shadow:0 6px #280f1a,0 18px 20px #12051299}
@@ -30,7 +37,7 @@
 .volume:before{content:'';position:absolute;inset:5% 6% 5% 11%;border:1px solid #fed58988;outline:1px solid #fed58944;outline-offset:3px}
 .volume small{font:700 clamp(9px,1vw,13px) monospace;color:inherit;letter-spacing:.12em}
 .volume svg{width:32%;max-height:26%;border:1px solid #ffdb9880;padding:5%;box-sizing:content-box;border-radius:50%}
-.volume strong{font:700 clamp(14px,1.55vw,25px)/1 Pixel;text-shadow:0 2px #300f20}
+.volume strong{font:700 clamp(14px,1.55vw,25px)/1 var(--book-lettering);text-shadow:0 2px #300f20}
 .volume span{font:600 clamp(11px,1.05vw,16px)/1.25 system-ui;color:#fff1dd;max-width:93%}
 .shelf button:is(:hover,:focus-visible){transform:translateY(-13px) rotate(-2deg);outline:2px solid #ffcf84;outline-offset:3px}
 #reader{background:#140d21bb;perspective:1700px}
