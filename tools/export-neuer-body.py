@@ -1,4 +1,4 @@
-"""Export Neuer rigged full body.blend at rest for the Three.js goalkeeper."""
+"""Export a goalkeeper's Blender rig at rest for Three.js."""
 
 import base64
 import json
@@ -17,7 +17,9 @@ def encode(data):
     return base64.b64encode(data.tobytes()).decode('ascii')
 
 
-rig = bpy.data.objects['Neuer rig']
+output, *options = sys.argv[sys.argv.index('--') + 1:]
+keeper = options[0] if options else 'Neuer'
+rig = bpy.data.objects[f'{keeper} rig']
 rig.data.pose_position = 'REST'
 bones = list(rig.data.bones)
 bone_indices = {bone.name: i for i, bone in enumerate(bones)}
@@ -56,7 +58,8 @@ jersey_surface = BVHTree.FromPolygons(
 number_faces = {'Number 1 front': -1, 'Number 1 back': 1}
 hair_colors = {'Hair top': (.09, .056, .031), 'Hair sides': (.07, .044, .028),
                'Eyebrows': (.09, .057, .034), 'Eyelashes': (.035, .023, .017),
-               'Stubble': (.12, .081, .063)}
+               'Stubble': (.12, .081, .063), 'Stubble dark': (.045, .029, .022),
+               'Stubble grey': (.27, .24, .22)}
 
 for obj in rig.children:
     evaluated = obj.evaluated_get(depsgraph)
@@ -118,4 +121,4 @@ data = dict(bones=[(bone_names.get(b.name, b.name),
                     point(b.head_local), point(b.tail_local)) for b in bones],
             positionScale=position_scale, hair=hair,
             geometry=[encode(a) for a in (positions, colors, joints, weights, indices)])
-Path(sys.argv[sys.argv.index('--') + 1]).write_text('const neuerBody = ' + json.dumps(data, separators=(',', ':')) + '\n', encoding='utf8')
+Path(output).write_text(f'const {keeper.lower()}Body = ' + json.dumps(data, separators=(',', ':')) + '\n', encoding='utf8')

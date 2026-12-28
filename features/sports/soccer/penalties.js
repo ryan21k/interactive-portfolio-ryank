@@ -6,7 +6,8 @@ const keepers=[
  ['Iker Casillas',0x24e0d6,0xcb895f,0x35241d,1.85]
 ]
 function makeKeeper(T,id,graphic){
- if(id===0)return makeNeuer(T)
+ if(id===0)return makeRiggedKeeper(T,neuerBody)
+ if(id===1)return makeRiggedKeeper(T,buffonBody)
  const [,color,tone,hairTone,height]=keepers[id]
  const root=new T.Group(),V=(...v)=>new T.Vector3(...v)
  const mat=color=>new T.MeshStandardMaterial({color,roughness:.8})
@@ -152,14 +153,15 @@ function createPenalties({scene,cam,renderer,graphic}){
  const path=new T.CatmullRomCurve3([[-9,-60],[-9,-54],[-7,-51.1],[-3,-51],[0,-52.05]].map(([x,z])=>new T.Vector3(x,0,z)))
  const walkLength=path.getLength()
  const plantPoint=new T.Vector3(),plantTangent=new T.Vector3()
- const walkStride=neuerWalk.stride*models[0].scale
  const walkStart=7.4
  const walkTravel=walkLength-walkStart
  // Ease down over the final meter so the last step can settle into the ready pose.
  const brakingDistance=1
  const walkDuration=6000
  let walkCycles=0,walkDistance=0
- function plantNeuerFoot(target,contact,x,z,blend){
+ function plantKeeperFoot(target,contact,x,z,blend){
+  const {root,scale,ankleHeight}=models[selected]
+  const walkStride=neuerWalk.stride*scale
   const center=Math.round(walkCycles-contact)+contact
   const lock=(1-smooth((Math.abs(walkCycles-center)-.09)/.055))*blend
   if(!lock)return 0
@@ -167,11 +169,11 @@ function createPenalties({scene,cam,renderer,graphic}){
   const u=clamp(distance/walkLength)
   path.getPointAt(u,plantPoint)
   path.getTangentAt(u,plantTangent)
-  plantPoint.addScaledVector(plantTangent,distance-u*walkLength+z*models[0].scale)
-  plantPoint.x+=plantTangent.z*x*models[0].scale
-  plantPoint.z-=plantTangent.x*x*models[0].scale
-  plantPoint.y=models[0].ankleHeight*models[0].scale
-  target.lerp(models[0].root.worldToLocal(plantPoint),lock)
+  plantPoint.addScaledVector(plantTangent,distance-u*walkLength+z*scale)
+  plantPoint.x+=plantTangent.z*x*scale
+  plantPoint.z-=plantTangent.x*x*scale
+  plantPoint.y=ankleHeight*scale
+  target.lerp(root.worldToLocal(plantPoint),lock)
   return lock
  }
  function render(){
@@ -182,7 +184,7 @@ function createPenalties({scene,cam,renderer,graphic}){
   cam.fov=fov
   cam.position.set(0,.42,-37.6)
   cam.lookAt(0,.86,-52.5)
-  const {root,scale,pose}=models[selected]
+  const {root,scale,pose,mocap}=models[selected]
   models.forEach((m,i)=>m.root.visible=i===selected&&!['travel','menu'].includes(stage))
   footShade.visible=root.visible
   ball.visible=ballShade.visible=['aim','kick','over'].includes(stage)
@@ -195,20 +197,20 @@ function createPenalties({scene,cam,renderer,graphic}){
    cam.position.set(0,7.7-7.28*p,37-74.6*p)
    cam.lookAt(0,1-.14*p,-8-44.5*p)
   }else if(stage==='entry'){
-   const progress=clamp(time/(selected===0?1:.9)),out=smooth((time-.65)/.35)
+   const progress=clamp(time/(mocap?1:.9)),out=smooth((time-.65)/.35)
    const travel=progress*(walkTravel+brakingDistance)
    const braking=Math.max(0,travel-(walkTravel-brakingDistance))
    walkDistance=walkStart+travel-braking**2/(4*brakingDistance)
-   walkCycles=(walkDistance-walkStart)/walkStride
-   const u=selected===0?clamp(walkDistance/walkLength):progress
+   walkCycles=(walkDistance-walkStart)/(neuerWalk.stride*scale)
+   const u=mocap?clamp(walkDistance/walkLength):progress
    
    const here=path.getPointAt(u),heading=path.getTangentAt(u)
    root.position.copy(here);root.position.y=.905*scale
-   const turn=selected===0?smooth((progress-.86)/.14):smooth((u-.8)/.2)
+   const turn=mocap?smooth((progress-.86)/.14):smooth((u-.8)/.2)
    root.rotation.y=Math.atan2(heading.x,heading.z)*(1-turn)
-   const walkBlend=1-(selected===0?smooth((progress-.89)/.11):smooth((u-.92)/.08))
-   const phase=selected===0?walkCycles*2*Math.PI:u*54
-   pose(u<1?phase:null,0,0,false,walkBlend,selected===0?plantNeuerFoot:undefined)
+   const walkBlend=1-(mocap?smooth((progress-.89)/.11):smooth((u-.92)/.08))
+   const phase=mocap?walkCycles*2*Math.PI:u*54
+   pose(u<1?phase:null,0,0,false,walkBlend,mocap?plantKeeperFoot:undefined)
    cam.fov=47*(1-out)+out*fov
    cam.position.lerpVectors(new T.Vector3(here.x+1.35,1.38,here.z+4.7),new T.Vector3(0,.42,-37.6),out)
    cam.lookAt(here.x*(1-out),1.11-.25*out,here.z)
@@ -219,7 +221,7 @@ function createPenalties({scene,cam,renderer,graphic}){
    root.position.x=dive*jump*(high?1.87:1.76)
    root.position.y=.905*scale*(1-jump)+jump*(side?(high?1.4:.41):(.905*scale+(high?.11:0)))
    if(side)root.position.y+=(.23-root.position.y)*fall
-   pose(null,selected===0?jump*(1-.19*fall):jump,dive,high)
+   pose(null,mocap?jump*(1-.19*fall):jump,dive,high)
    ball.position.lerp(target,p)
    ball.position.y+=1.27*p*(1-p)
    ball.rotation.x=-time*14
@@ -270,7 +272,7 @@ function createPenalties({scene,cam,renderer,graphic}){
   board.hidden=false
   $('#penBoard b').textContent=keepers[id][0]
   $('#penBoard span').textContent='Entering the pitch'
-  const duration=id===0?walkDuration:3550
+  const duration=models[id].mocap?walkDuration:3550
   sequence('entry',duration,()=>ready('Pick a target · 1–6'))
  }
  function ready(text){
