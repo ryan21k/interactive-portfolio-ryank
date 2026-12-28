@@ -1,4 +1,4 @@
-"""Export the refined Blender goalkeeper body and its skin weights for Three.js."""
+"""Export Neuer rigged full body.blend at rest for the Three.js goalkeeper."""
 
 import base64
 import json
@@ -7,6 +7,8 @@ from array import array
 from pathlib import Path
 
 import bpy
+from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 
 def encode(data):
@@ -15,11 +17,17 @@ def encode(data):
     return base64.b64encode(data.tobytes()).decode('ascii')
 
 
-rig = bpy.data.objects['Neuer | goalkeeper rig']
+rig = bpy.data.objects['Neuer rig']
+rig.data.pose_position = 'REST'
 bones = list(rig.data.bones)
 bone_indices = {bone.name: i for i, bone in enumerate(bones)}
-head_parts = {'Head and neck', 'Eye (realistic) L', 'Eye (realistic) R',
-              'Hair top', 'Hair sides', 'Eyebrows', 'Eyelashes', 'Stubble'}
+bone_names = {'Root': 'root', 'spine_03': 'chest', 'neck_01': 'neck'}
+for suffix, side in [('l', 'L'), ('r', 'R')]:
+    for source, target in [('upperarm', 'upper_arm'), ('lowerarm', 'forearm'),
+                           ('calf', 'shin'), ('thigh', 'thigh'), ('foot', 'foot'),
+                           ('hand', 'hand')]:
+        bone_names[f'{source}_{suffix}'] = f'{target}.{side}'
+position_scale = 1.25
 
 
 def point(vector):
@@ -31,30 +39,64 @@ colors = array('B')
 joints = array('B')
 weights = array('B')
 indices = array('I')
+hair = []
 
-for obj in bpy.context.scene.objects:
-    if obj.parent != rig or obj.name in head_parts or obj.type not in {'MESH', 'CURVE', 'FONT'}:
-        continue
+for obj in rig.children:
     for modifier in obj.modifiers:
-        if modifier.type == 'ARMATURE':
+        if modifier.type in {'ARMATURE', 'SUBSURF'}:
             modifier.show_viewport = False
-    evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+
+bpy.context.view_layer.update()
+depsgraph = bpy.context.evaluated_depsgraph_get()
+jersey = bpy.data.objects['GK jersey (long sleeve)'].evaluated_get(depsgraph)
+jersey_surface = BVHTree.FromPolygons(
+    [jersey.matrix_world @ vertex.co for vertex in jersey.data.vertices],
+    [polygon.vertices for polygon in jersey.data.polygons],
+)
+number_faces = {'Number 1 front': -1, 'Number 1 back': 1}
+hair_colors = {'Hair top': (.09, .056, .031), 'Hair sides': (.07, .044, .028),
+               'Eyebrows': (.09, .057, .034), 'Eyelashes': (.035, .023, .017),
+               'Stubble': (.12, .081, .063)}
+
+for obj in rig.children:
+    evaluated = obj.evaluated_get(depsgraph)
+    if obj.type == 'CURVES':
+        segments = array('h')
+        for curve in evaluated.data.curves:
+            points = [point(evaluated.matrix_world @ p.position) for p in curve.points]
+            for start, end in zip(points, points[1:]):
+                segments.extend(round(c * 32767 / position_scale) for c in (*start, *end))
+        hair.append((hair_colors[obj.name], encode(segments)))
+        continue
+    if obj.type != 'MESH':
+        continue
     mesh = evaluated.to_mesh()
     mesh.calc_loop_triangles()
-    normal_matrix = obj.matrix_world.to_3x3().inverted().transposed()
+    normal_matrix = evaluated.matrix_world.to_3x3().inverted().transposed()
+    vertex_colors = mesh.color_attributes.get('skin') or mesh.color_attributes.get('eye')
     remap = {}
     for triangle in mesh.loop_triangles:
         material = mesh.materials[triangle.material_index]
-        rgb = material.diffuse_color[:3]
+        shader = next(n for n in material.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        rgb = shader.inputs['Base Color'].default_value[:3]
         for index in triangle.vertices:
             key = (index, triangle.material_index)
             if key not in remap:
                 remap[key] = len(positions) // 6
                 vertex = mesh.vertices[index]
                 normal = (normal_matrix @ vertex.normal).normalized()
-                data = (*point(obj.matrix_world @ vertex.co), normal.x, normal.z, -normal.y)
+                world = evaluated.matrix_world @ vertex.co
+                if obj.name in number_faces:
+                    side = number_faces[obj.name]
+                    hit, _, _, _ = jersey_surface.ray_cast(
+                        Vector((world.x, side, world.z)), Vector((0, -side, 0)))
+                    if hit is not None:
+                        world.y = hit.y + side * .003
+                xyz = point(world)
+                data = (*(c / position_scale for c in xyz), normal.x, normal.z, -normal.y)
                 positions.extend(round(c * 32767) for c in data)
-                colors.extend(round(c * 255) for c in rgb)
+                color = vertex_colors.data[index].color[:3] if vertex_colors else rgb
+                colors.extend(round(min(1, max(0, c)) * 255) for c in color)
                 if obj.parent_type == 'BONE':
                     influences = [(bone_indices[obj.parent_bone], 1)]
                 else:
@@ -71,6 +113,9 @@ for obj in bpy.context.scene.objects:
             indices.append(remap[key])
     evaluated.to_mesh_clear()
 
-data = dict(bones=[(b.name, b.parent.name if b.parent else None, point(b.head_local), point(b.tail_local))
-                   for b in bones], geometry=[encode(a) for a in (positions, colors, joints, weights, indices)])
+data = dict(bones=[(bone_names.get(b.name, b.name),
+                    bone_names.get(b.parent.name, b.parent.name) if b.parent else None,
+                    point(b.head_local), point(b.tail_local)) for b in bones],
+            positionScale=position_scale, hair=hair,
+            geometry=[encode(a) for a in (positions, colors, joints, weights, indices)])
 Path(sys.argv[sys.argv.index('--') + 1]).write_text('const neuerBody = ' + json.dumps(data, separators=(',', ':')) + '\n', encoding='utf8')

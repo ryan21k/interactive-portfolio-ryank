@@ -170,7 +170,7 @@ function createPenalties({scene,cam,renderer,graphic}){
   plantPoint.addScaledVector(plantTangent,distance-u*walkLength+z*models[0].scale)
   plantPoint.x+=plantTangent.z*x*models[0].scale
   plantPoint.z-=plantTangent.x*x*models[0].scale
-  plantPoint.y=.092*models[0].scale
+  plantPoint.y=models[0].ankleHeight*models[0].scale
   target.lerp(models[0].root.worldToLocal(plantPoint),lock)
   return lock
  }

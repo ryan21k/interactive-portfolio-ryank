@@ -1,13 +1,3 @@
-function neuerSculptGeometry(T, [vertices,colors,faces]){
- const decode=text=>Uint8Array.from(atob(text),char=>char.charCodeAt(0))
- const points=new T.InterleavedBuffer(new Int16Array(decode(vertices).buffer),6)
- const geometry=new T.BufferGeometry()
- geometry.setAttribute('position',new T.InterleavedBufferAttribute(points,3,0,true))
- geometry.setAttribute('normal',new T.InterleavedBufferAttribute(points,3,3,true))
- geometry.setAttribute('color',new T.BufferAttribute(decode(colors),3,true))
- geometry.setIndex(new T.BufferAttribute(new Uint32Array(decode(faces).buffer),1))
- return geometry
-}
 function makeNeuer(T){
  const root=new T.Group(),V=(...args)=>new T.Vector3(...args)
  const decode=text=>Uint8Array.from(atob(text),char=>char.charCodeAt(0))
@@ -25,10 +15,11 @@ function makeNeuer(T){
   bones.set(name,{bone,origin,length:direction.length(),direction:direction.normalize()})
  }
  const [vertices,colors,joints,weights,faces]=neuerBody.geometry.map(decode)
- const points=new T.InterleavedBuffer(new Int16Array(vertices.buffer),6)
+ const points=new T.InterleavedBuffer(Float32Array.from(new Int16Array(vertices.buffer),
+  (value,index)=>value/32767*(index%6<3?neuerBody.positionScale:1)),6)
  const geometry=new T.BufferGeometry()
- geometry.setAttribute('position',new T.InterleavedBufferAttribute(points,3,0,true))
- geometry.setAttribute('normal',new T.InterleavedBufferAttribute(points,3,3,true))
+ geometry.setAttribute('position',new T.InterleavedBufferAttribute(points,3,0))
+ geometry.setAttribute('normal',new T.InterleavedBufferAttribute(points,3,3))
  geometry.setAttribute('color',new T.BufferAttribute(colors,3,true))
  geometry.setAttribute('skinIndex',new T.BufferAttribute(joints,4))
  geometry.setAttribute('skinWeight',new T.BufferAttribute(weights,4,true))
@@ -39,15 +30,16 @@ function makeNeuer(T){
  root.updateMatrixWorld(true)
  body.bind(new T.Skeleton([...bones.values()].map(({bone})=>bone)))
 
- const sculpt=new T.MeshStandardMaterial({vertexColors:true,roughness:.86})
- const eye=new T.MeshStandardMaterial({vertexColors:true,roughness:.38})
  const head=bones.get('head')
- // The sculpt uses the same coordinates as the Blender head before it was raised onto the body.
- neuerSculpt.forEach((mesh,i)=>{
-  const part=new T.Mesh(neuerSculptGeometry(T,mesh),i===1||i===2?eye:sculpt)
-  part.position.set(-head.origin.x,.106,-head.origin.z)
+ for(const [color,segments] of neuerBody.hair){
+  const hairGeometry=new T.BufferGeometry()
+  const coordinates=Float32Array.from(new Int16Array(decode(segments).buffer),
+   value=>value*neuerBody.positionScale/32767)
+  hairGeometry.setAttribute('position',new T.BufferAttribute(coordinates,3))
+  const part=new T.LineSegments(hairGeometry,new T.LineBasicMaterial({color:new T.Color(...color)}))
+  part.position.copy(head.origin).negate()
   head.bone.add(part)
- })
+ }
 
  const scratch=V(),worldRotation=new T.Quaternion(),parentRotation=new T.Quaternion(),rootRotation=new T.Quaternion()
  const start=V(),joint=V(),end=V(),axis=V(),bend=V(),kneePole=V(0,0,1),elbowPole=V()
@@ -77,7 +69,8 @@ function makeNeuer(T){
  const limbs=[[-1,'R'],[1,'L']].map(([side,name])=>({side,
   upper:bones.get('upper_arm.'+name),lower:bones.get('forearm.'+name),hand:bones.get('hand.'+name),
   thigh:bones.get('thigh.'+name),shin:bones.get('shin.'+name),foot:bones.get('foot.'+name)}))
- return {root,scale:1,pose(phase,dive,side,high,walkBlend=1,plantFoot){
+ const ankleRest=bones.get('foot.L').origin.y
+ return {root,scale:1,ankleHeight:ankleRest+.905,pose(phase,dive,side,high,walkBlend=1,plantFoot){
   const blend=phase===null?0:walkBlend
   const sample=((phase??0)/(2*Math.PI)%1+1)%1*walkFrames.length
   const frame=Math.floor(sample)
@@ -93,13 +86,13 @@ function makeNeuer(T){
   root.getWorldQuaternion(rootRotation)
   for(const {side:s,upper,lower,hand,thigh,shin,foot} of limbs){
    const ankle=s===-1?5:10,wrist=s===-1?15:18
-   target.set(mix(s*.235,motion(ankle))-s*.044*dive,
-    mix(-.813,-.813+(motion(ankle+1)+.813)*.88)+(side===s?.17*dive:0),
+   target.set(mix(s*.235,motion(ankle)+s*.03)-s*.044*dive,
+    ankleRest+(motion(ankle+1)+.813)*.88*blend+(side===s?.17*dive:0),
     mix(.035,motion(ankle+2))-.06*dive)
    const contact=s===-1?.53:.065
    const contactFrame=walkFrames[Math.round(contact*walkFrames.length)]
    const lock=plantFoot&&blend>0
-    ? plantFoot(target,contact,contactFrame[ankle],contactFrame[ankle+2],blend)
+    ? plantFoot(target,contact,contactFrame[ankle]+s*.03,contactFrame[ankle+2],blend)
     : 0
    solve(thigh,shin,target,kneePole)
    euler.set(motion(ankle+3)*blend*(1-lock),mix(s*.11,motion(ankle+4)),0)
