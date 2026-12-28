@@ -1,11 +1,12 @@
 // Kit palettes and distinguishing features from the four supplied references.
 const keepers=[
- ['Manuel Neuer',0x31a75c,0xe0a078,0x603d27,1.94],
+ ['Manuel Neuer',0x9bdc2c,0xe0a078,0x603d27,1.93],
  ['Gianluigi Buffon',0xff6216,0xca855f,0x281810,1.92],
  ['Lev Yashin',0x5cb3aa,0xdba17b,0x231c17,1.89],
  ['Iker Casillas',0x24e0d6,0xcb895f,0x35241d,1.85]
 ]
 function makeKeeper(T,id,graphic){
+ if(id===0)return makeNeuer(T)
  const [,color,tone,hairTone,height]=keepers[id]
  const root=new T.Group(),V=(...v)=>new T.Vector3(...v)
  const mat=color=>new T.MeshStandardMaterial({color,roughness:.8})
@@ -149,6 +150,7 @@ function createPenalties({scene,cam,renderer,graphic}){
  const menu=$('#keeperMenu'),bottom=$('#penBottom'),board=$('#penBoard'),aims=$('#aims')
  const targets=[-2.86,0,2.86,-2.86,0,2.86].map((x,i)=>new T.Vector3(x,i<3?2.15:.49,-52.03))
  const path=new T.CatmullRomCurve3([[-9,-60],[-9,-54],[-7,-51.1],[-3,-51],[0,-52.05]].map(([x,z])=>new T.Vector3(x,0,z)))
+ const walkLength=path.getLength()
  function render(){
   if(renderer.domElement.width!==Math.floor(innerWidth*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(innerHeight*renderer.getPixelRatio()))renderer.setSize(innerWidth,innerHeight,false)
   const aspect=innerWidth/innerHeight
@@ -163,7 +165,6 @@ function createPenalties({scene,cam,renderer,graphic}){
   ball.visible=ballShade.visible=['aim','kick','over'].includes(stage)
   root.rotation.set(0,0,0)
   root.position.set(0,.905*scale,-52.05)
-  pose(null,0,0,false)
   ball.position.set(0,.113,-41.5);ball.rotation.x=0
   if(stage==='travel'||stage==='menu'){
    const p=stage==='menu'?1:smooth(time)
@@ -176,7 +177,9 @@ function createPenalties({scene,cam,renderer,graphic}){
    const here=path.getPointAt(u),heading=path.getTangentAt(u)
    root.position.copy(here);root.position.y=.905*scale
    root.rotation.y=Math.atan2(heading.x,heading.z)*(1-smooth((u-.8)/.2))
-   pose(u<1?u*54:null,0,0,false)
+   const walkBlend=1-smooth((u-.92)/.08)
+   const cadence=selected===0?walkLength*2*Math.PI/(neuerWalk.stride*scale):54
+   pose(u<1?u*cadence:null,0,0,false,walkBlend)
    cam.fov=47*(1-out)+out*fov
    cam.position.lerpVectors(new T.Vector3(here.x+1.35,1.38,here.z+4.7),new T.Vector3(0,.42,-37.6),out)
    cam.lookAt(here.x*(1-out),1.11-.25*out,here.z)
@@ -187,7 +190,7 @@ function createPenalties({scene,cam,renderer,graphic}){
    root.position.x=dive*jump*(high?1.87:1.76)
    root.position.y=.905*scale*(1-jump)+jump*(side?(high?1.4:.41):(.905*scale+(high?.11:0)))
    if(side)root.position.y+=(.23-root.position.y)*fall
-   pose(null,jump,dive,high)
+   pose(null,selected===0?jump*(1-.19*fall):jump,dive,high)
    ball.position.lerp(target,p)
    ball.position.y+=1.27*p*(1-p)
    ball.rotation.x=-time*14
@@ -197,7 +200,7 @@ function createPenalties({scene,cam,renderer,graphic}){
     ball.position.x+=after*(saved?1.3:-.16)*(dive||1)
     ball.position.y=Math.max(.114,target.y+after*(saved?1.1:0)-4.905*after*after)
    }
-  }
+  }else pose(null,0,0,false)
   footShade.position.set(root.position.x,.033,root.position.z)
   ballShade.position.set(ball.position.x,.012,ball.position.z)
   cam.updateProjectionMatrix()
@@ -238,7 +241,8 @@ function createPenalties({scene,cam,renderer,graphic}){
   board.hidden=false
   $('#penBoard b').textContent=keepers[id][0]
   $('#penBoard span').textContent='Entering the pitch'
-  sequence('entry',3550,()=>ready('Pick a target · 1–6'))
+  const duration=id===0?walkLength/(neuerWalk.stride*models[id].scale)*1100/.9:3550
+  sequence('entry',duration,()=>ready('Pick a target · 1–6'))
  }
  function ready(text){
   score()
