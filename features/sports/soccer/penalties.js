@@ -151,6 +151,29 @@ function createPenalties({scene,cam,renderer,graphic}){
  const targets=[-2.86,0,2.86,-2.86,0,2.86].map((x,i)=>new T.Vector3(x,i<3?2.15:.49,-52.03))
  const path=new T.CatmullRomCurve3([[-9,-60],[-9,-54],[-7,-51.1],[-3,-51],[0,-52.05]].map(([x,z])=>new T.Vector3(x,0,z)))
  const walkLength=path.getLength()
+ const plantPoint=new T.Vector3(),plantTangent=new T.Vector3()
+ const walkStride=neuerWalk.stride*models[0].scale
+ const walkStart=7.4
+ const walkTravel=walkLength-walkStart
+ // Ease down over the final meter so the last step can settle into the ready pose.
+ const brakingDistance=1
+ const walkDuration=6000
+ let walkCycles=0,walkDistance=0
+ function plantNeuerFoot(target,contact,x,z,blend){
+  const center=Math.round(walkCycles-contact)+contact
+  const lock=(1-smooth((Math.abs(walkCycles-center)-.09)/.055))*blend
+  if(!lock)return 0
+  const distance=walkDistance+(center-walkCycles)*walkStride
+  const u=clamp(distance/walkLength)
+  path.getPointAt(u,plantPoint)
+  path.getTangentAt(u,plantTangent)
+  plantPoint.addScaledVector(plantTangent,distance-u*walkLength+z*models[0].scale)
+  plantPoint.x+=plantTangent.z*x*models[0].scale
+  plantPoint.z-=plantTangent.x*x*models[0].scale
+  plantPoint.y=.092*models[0].scale
+  target.lerp(models[0].root.worldToLocal(plantPoint),lock)
+  return lock
+ }
  function render(){
   if(renderer.domElement.width!==Math.floor(innerWidth*renderer.getPixelRatio())||renderer.domElement.height!==Math.floor(innerHeight*renderer.getPixelRatio()))renderer.setSize(innerWidth,innerHeight,false)
   const aspect=innerWidth/innerHeight
@@ -172,14 +195,20 @@ function createPenalties({scene,cam,renderer,graphic}){
    cam.position.set(0,7.7-7.28*p,37-74.6*p)
    cam.lookAt(0,1-.14*p,-8-44.5*p)
   }else if(stage==='entry'){
-   const u=clamp(time/.9),out=smooth((time-.65)/.35)
+   const progress=clamp(time/(selected===0?1:.9)),out=smooth((time-.65)/.35)
+   const travel=progress*(walkTravel+brakingDistance)
+   const braking=Math.max(0,travel-(walkTravel-brakingDistance))
+   walkDistance=walkStart+travel-braking**2/(4*brakingDistance)
+   walkCycles=(walkDistance-walkStart)/walkStride
+   const u=selected===0?clamp(walkDistance/walkLength):progress
    
    const here=path.getPointAt(u),heading=path.getTangentAt(u)
    root.position.copy(here);root.position.y=.905*scale
-   root.rotation.y=Math.atan2(heading.x,heading.z)*(1-smooth((u-.8)/.2))
-   const walkBlend=1-smooth((u-.92)/.08)
-   const cadence=selected===0?walkLength*2*Math.PI/(neuerWalk.stride*scale):54
-   pose(u<1?u*cadence:null,0,0,false,walkBlend)
+   const turn=selected===0?smooth((progress-.86)/.14):smooth((u-.8)/.2)
+   root.rotation.y=Math.atan2(heading.x,heading.z)*(1-turn)
+   const walkBlend=1-(selected===0?smooth((progress-.89)/.11):smooth((u-.92)/.08))
+   const phase=selected===0?walkCycles*2*Math.PI:u*54
+   pose(u<1?phase:null,0,0,false,walkBlend,selected===0?plantNeuerFoot:undefined)
    cam.fov=47*(1-out)+out*fov
    cam.position.lerpVectors(new T.Vector3(here.x+1.35,1.38,here.z+4.7),new T.Vector3(0,.42,-37.6),out)
    cam.lookAt(here.x*(1-out),1.11-.25*out,here.z)
@@ -241,7 +270,7 @@ function createPenalties({scene,cam,renderer,graphic}){
   board.hidden=false
   $('#penBoard b').textContent=keepers[id][0]
   $('#penBoard span').textContent='Entering the pitch'
-  const duration=id===0?walkLength/(neuerWalk.stride*models[id].scale)*1100/.9:3550
+  const duration=id===0?walkDuration:3550
   sequence('entry',duration,()=>ready('Pick a target · 1–6'))
  }
  function ready(text){

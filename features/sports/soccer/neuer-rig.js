@@ -77,7 +77,7 @@ function makeNeuer(T){
  const limbs=[[-1,'R'],[1,'L']].map(([side,name])=>({side,
   upper:bones.get('upper_arm.'+name),lower:bones.get('forearm.'+name),hand:bones.get('hand.'+name),
   thigh:bones.get('thigh.'+name),shin:bones.get('shin.'+name),foot:bones.get('foot.'+name)}))
- return {root,scale:1,pose(phase,dive,side,high,walkBlend=1){
+ return {root,scale:1,pose(phase,dive,side,high,walkBlend=1,plantFoot){
   const blend=phase===null?0:walkBlend
   const sample=((phase??0)/(2*Math.PI)%1+1)%1*walkFrames.length
   const frame=Math.floor(sample)
@@ -94,16 +94,22 @@ function makeNeuer(T){
   for(const {side:s,upper,lower,hand,thigh,shin,foot} of limbs){
    const ankle=s===-1?5:10,wrist=s===-1?15:18
    target.set(mix(s*.235,motion(ankle))-s*.044*dive,
-    mix(-.813,motion(ankle+1))+(side===s?.17*dive:0),mix(.035,motion(ankle+2))-.06*dive)
+    mix(-.813,-.813+(motion(ankle+1)+.813)*.88)+(side===s?.17*dive:0),
+    mix(.035,motion(ankle+2))-.06*dive)
+   const contact=s===-1?.53:.065
+   const contactFrame=walkFrames[Math.round(contact*walkFrames.length)]
+   const lock=plantFoot&&blend>0
+    ? plantFoot(target,contact,contactFrame[ankle],contactFrame[ankle+2],blend)
+    : 0
    solve(thigh,shin,target,kneePole)
-   euler.set(motion(ankle+3)*blend,mix(s*.11,motion(ankle+4)),0)
+   euler.set(motion(ankle+3)*blend*(1-lock),mix(s*.11,motion(ankle+4)),0)
    bootRotation.setFromEuler(euler).premultiply(rootRotation)
    foot.bone.parent.getWorldQuaternion(parentRotation)
    foot.bone.quaternion.copy(parentRotation.invert()).multiply(bootRotation)
    const extension=side===0||side===s?dive:dive*.76
-   target.set(mix(s*.36,motion(wrist))+s*.08*extension,
-    mix(.12,motion(wrist+1))+(reach-.12)*extension,mix(.28,motion(wrist+2))-.08*extension)
-   elbowPole.set(s,.06,-.36)
+   target.set(mix(s*.36,motion(wrist)+s*.025)+s*.08*extension,
+    mix(.12,motion(wrist+1)-.075)+(reach-.12)*extension,mix(.28,motion(wrist+2))-.08*extension)
+   elbowPole.set(s*mix(1,.27),.06,mix(-.36,-1))
    solve(upper,lower,target,elbowPole)
    aim(hand,scratch.subVectors(end,joint))
   }
