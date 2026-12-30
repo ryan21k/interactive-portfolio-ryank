@@ -9,6 +9,7 @@ function makeKeeper(T,id,graphic){
  if(id===0)return makeRiggedKeeper(T,neuerBody)
  if(id===1)return makeRiggedKeeper(T,buffonBody)
  if(id===2)return makeRiggedKeeper(T,yashinBody)
+ if(id===3)return makeRiggedKeeper(T,casillasBody)
  const [,color,tone,hairTone,height]=keepers[id]
  const root=new T.Group(),V=(...v)=>new T.Vector3(...v)
  const mat=color=>new T.MeshStandardMaterial({color,roughness:.8})
